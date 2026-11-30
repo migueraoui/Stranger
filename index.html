@@ -116,14 +116,14 @@ p{margin:0}
 .av{width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--rose);display:grid;place-items:center;font-weight:800;font-family:Outfit,sans-serif}
 .who{font-weight:700;font-size:15px;line-height:1.2}
 .who small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-#thread{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+#thread{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+#thread::-webkit-scrollbar{display:none}
+#thread.at-top{-webkit-mask-image:none;mask-image:none}
+#thread>:first-child{margin-top:auto}
 .msg{max-width:80%;padding:9px 13px;border-radius:20px;font-size:15px;line-height:1.35;animation:pop .4s cubic-bezier(.2,.9,.3,1.25) both}
 .msg.me{align-self:flex-end;background:var(--rose);color:#fff;border-bottom-right-radius:6px;transform-origin:100% 100%}
 .msg.her{align-self:flex-start;background:#F2EBEE;color:var(--ink);border-bottom-left-radius:6px;transform-origin:0 100%}
-.msg.redact i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.6);margin:4px 0;width:150px}
-.msg.redact i+i{width:96px}
-.msg.her.redact i{background:rgba(42,26,34,.16)}
-.msg.redact em{display:block;font-style:normal;font-size:13px;opacity:.9;margin-top:6px}
+.msg em{display:block;font-style:normal;font-size:13px;color:var(--rose-d);margin-top:2px}
 .divider{align-self:center;font-size:13px;color:var(--muted);padding:6px 0;animation:pop .4s both}
 .typing{align-self:flex-start;background:#F2EBEE;border-radius:20px;padding:12px 14px;display:flex;gap:4px;animation:pop .3s both}
 .typing i{width:7px;height:7px;border-radius:50%;background:#A08893;animation:dot 1s infinite}
@@ -145,6 +145,11 @@ p{margin:0}
 .notecard .hand{font-size:clamp(23px,2.6vw,28px);color:var(--ink);transition:opacity .25s}
 .notecard .hand.swap{opacity:0}
 .notecard .small b{color:var(--rose-d)}
+.tile.seen::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--rose)}
+.tile.seen[aria-pressed=true]::after{background:#fff}
+.tile.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.notecard.done{border-color:var(--rose-d);background:#FFF5F8}
 
 /* exhibit */
 .exhibit{position:relative;justify-self:center;margin:8px 12px}
@@ -217,7 +222,10 @@ p{margin:0}
   .exhibit .el{width:70px}
   .exhibit .el .s{font-size:30px}
   .finale-art{max-width:400px}
-  .phone{height:clamp(270px,38svh,360px)}
+  .phone{height:clamp(290px,44svh,380px);border-width:8px}
+  .ph-top{padding:10px 12px 8px}
+  .ph-bot{margin:6px 10px 10px;padding:7px 12px}
+  .s-chat .copy p{font-size:16px}
   .msg{font-size:14px;padding:8px 12px}
   .cap{margin-top:6px}
   .board{padding:18px 16px}
@@ -288,7 +296,6 @@ p{margin:0}
           <div id="thread"></div>
           <div class="ph-bot">Message…</div>
         </div>
-        <p class="small cap">Dramatic reconstruction. Details may vary.</p>
       </div>
       <div class="copy">
         <p class="hand rv" style="--d:1">experiment no. 1</p>
@@ -306,19 +313,19 @@ p{margin:0}
       <div class="copy">
         <p class="hand rv" style="--d:0">field notes</p>
         <h2 class="rv" style="--d:1">Observations on a stranger</h2>
-        <p class="rv" style="--d:2">Subject is a future doctor with excellent taste. Five elements identified so far. Tap one to read the note.</p>
+        <p class="rv" style="--d:2">Subject is a future doctor with excellent taste. Five elements identified so far. Read all five notes to continue.</p>
       </div>
       <div class="notes rv" style="--d:3">
         <div class="ptable" role="group" aria-label="Elements">
-          <button class="el tile" data-k="0" aria-pressed="true"><span class="n">101</span><span class="s">Md</span><span class="nm">Medicine</span></button>
+          <button class="el tile" data-k="0" aria-pressed="false"><span class="n">101</span><span class="s">Md</span><span class="nm">Medicine</span></button>
           <button class="el tile" data-k="1" aria-pressed="false"><span class="n">20</span><span class="s">Ca</span><span class="nm">Cats</span></button>
           <button class="el tile" data-k="2" aria-pressed="false"><span class="n">97</span><span class="s">Bk</span><span class="nm">Books</span></button>
           <button class="el tile" data-k="3" aria-pressed="false"><span class="n">100</span><span class="s">Fm</span><span class="nm">Films</span></button>
           <button class="el tile" data-k="4" aria-pressed="false"><span class="n">73</span><span class="s">Ta</span><span class="nm">Talks</span></button>
           <div class="el" aria-hidden="true" style="border-style:dashed;opacity:.55"><span class="s">?</span><span class="nm">More data</span></div>
           <div class="notecard" aria-live="polite">
-            <p class="small" id="noteTag"><b>Md</b> · in the real table: mendelevium</p>
-            <p class="hand" id="noteText">Future doctor. Learning how every part of the human body works, which is impressive and a little intimidating.</p>
+            <p class="small" id="noteTag"><b>0 of 5</b> elements read</p>
+            <p class="hand" id="noteText">Tap each element to read its note. All five, then the story goes on.</p>
           </div>
         </div>
       </div>
@@ -349,7 +356,7 @@ p{margin:0}
         <div class="dash" aria-hidden="true">–</div>
         <div class="digit"><span style="--dl:1.1s"><i>0</i><i>1</i></span></div>
         <b>Me</b><span></span><b>You</b>
-        <p class="foot">Strangers league · season 1</p>
+        <p class="foot">Strangers league · day 3</p>
       </div>
       <div class="copy">
         <p class="hand rv" style="--d:1">results</p>
@@ -428,23 +435,24 @@ p{margin:0}
   /* chapter 1: the DM thread */
   const thread = document.getElementById('thread');
   const chat = [
-    [500, 'her', null],
-    [1300, 'me', 'Hi… I think this was meant for someone else?'],
+    [500, 'her', 'Hey', 'sent by mistake'],
+    [1300, 'me', 'Hi'],
     [700, 'typing'],
-    [1400, 'her', 'oh no, wrong chat! sorry'],
-    [1200, 'me', 'No worries. …but hi :)'],
-    [1100, 'divider', 'and then'],
-    [700, 'her', 'wait, how random is this?'],
-    [1100, 'me', 'very random. So what do you do?'],
-    [1100, 'her', 'medical student'],
-    [1100, 'me', 'ok, now I have so many questions'],
+    [1500, 'her', 'I will drop myself from the window'],
+    [1300, 'me', 'Take it easy'],
+    [1100, 'divider', 'and the random chat kept going'],
+    [700, 'her', 'how random is this?'],
+    [1000, 'me', 'very random'],
+    [1100, 'divider', '3 days later'],
+    [700, 'me', 'still talking'],
     [600, 'typing'],
-    [1300, 'her', 'go ahead, ask :)']
+    [1200, 'her', ':)']
   ];
+  thread.addEventListener('scroll', () => thread.classList.toggle('at-top', thread.scrollTop < 4 && thread.scrollHeight > thread.clientHeight), { passive: true });
   function playChat() {
     thread.textContent = '';
     let t = 0;
-    chat.forEach(([d, who, text]) => {
+    chat.forEach(([d, who, text, note]) => {
       t += d;
       later(() => {
         const typing = thread.querySelector('.typing');
@@ -452,9 +460,12 @@ p{margin:0}
         const el = document.createElement('div');
         if (who === 'typing') { el.className = 'typing'; el.innerHTML = '<i></i><i></i><i></i>'; }
         else if (who === 'divider') { el.className = 'divider'; el.textContent = text; }
-        else if (text === null) { el.className = 'msg ' + who + ' redact'; el.innerHTML = '<i></i><i></i><em>sent to the wrong chat</em>'; }
-        else { el.className = 'msg ' + who; el.textContent = text; }
+        else {
+          el.className = 'msg ' + who; el.textContent = text;
+          if (note) { const em = document.createElement('em'); em.textContent = note; el.appendChild(em); }
+        }
         thread.appendChild(el);
+        thread.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' });
       }, t);
     });
   }
@@ -465,25 +476,41 @@ p{margin:0}
     ['Ca', 'calcium, good for bones', 'Cat person, confirmed. A purr hums at about 25 to 150 Hz, a range studied for helping bones heal. Cats were practising medicine first.'],
     ['Bk', 'berkelium', 'Reads books. Will tell you the book was better than the movie, and will be right.'],
     ['Fm', 'fermium', 'Watches movies. Favourite one: The Love Hypothesis. See exhibit B.'],
-    ['Ta', 'tantalum', 'Talks a lot. Observation: I have never once wished she would talk less.']
+    ['Ta', 'tantalum', 'Talks a lot, and always has a story ready. Three days in, this chat has not had one quiet moment.']
   ];
   const tiles = [...document.querySelectorAll('.tile')];
   const noteTag = document.getElementById('noteTag');
   const noteText = document.getElementById('noteText');
+  const notecard = document.querySelector('.notecard');
+  const read = new Set();
   let noteTimer;
+  const allRead = () => read.size === notes.length;
   tiles.forEach(b => b.addEventListener('click', () => {
-    const [sym, real, text] = notes[+b.dataset.k];
+    const k = +b.dataset.k;
+    const [sym, real, text] = notes[k];
+    read.add(k);
+    b.classList.add('seen');
     tiles.forEach(t => t.setAttribute('aria-pressed', t === b));
     noteText.classList.add('swap');
     clearTimeout(noteTimer);
     noteTimer = setTimeout(() => {
-      noteTag.innerHTML = '<b></b> · in the real table: <span></span>';
+      noteTag.innerHTML = '<b></b> · in the real table: <span></span> · <span></span>';
+      const sp = noteTag.querySelectorAll('span');
       noteTag.querySelector('b').textContent = sym;
-      noteTag.querySelector('span').textContent = real;
+      sp[0].textContent = real;
+      sp[1].textContent = allRead() ? 'all 5 read, tap anywhere to continue' : read.size + ' of 5 read';
       noteText.textContent = text;
       noteText.classList.remove('swap');
+      notecard.classList.toggle('done', allRead());
     }, 200);
   }));
+  function nudgeNotes() {
+    tiles.forEach((t, k) => {
+      if (read.has(k)) return;
+      t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+    });
+    noteTag.textContent = 'Read all 5 elements to continue · ' + read.size + ' of 5 read';
+  }
 
   /* chapter 5: vitals */
   const ecgPath = document.getElementById('ecgPath');
@@ -567,6 +594,7 @@ p{margin:0}
 
   function go(n) {
     if (n < 0 || n >= S.length || n === cur && S[n].classList.contains('on') && n !== 0) return;
+    if (S[cur].dataset.id === 'notes' && n > cur && !allRead()) { nudgeNotes(); return; }
     timers.forEach(clearTimeout); timers = [];
     cancelAnimationFrame(raf);
     S.forEach((s, k) => {
