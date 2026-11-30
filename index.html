@@ -59,6 +59,7 @@ p{margin:0}
 .g-pink{background:var(--blush2)}
 .g-rose{background:var(--rose-d);color:#fff}
 .g-rose .hand{color:#FFD6E5}
+.g-rose .small{color:#FFE3EC}
 .g-night{background:var(--night);color:#F7EEF2}
 .g-night .hand{color:var(--mint)}
 .g-night .small{color:#B9A5AE}
@@ -136,7 +137,7 @@ p{margin:0}
 /* field notes */
 .notes{display:grid;gap:14px;width:100%;max-width:540px}
 .ptable{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{appearance:none;-webkit-appearance:none;margin:0;font:inherit;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.tile,.boxtile{appearance:none;-webkit-appearance:none;margin:0;font:inherit;cursor:pointer;transition:transform .2s,background .2s,color .2s}
 .tile .s{font-size:clamp(36px,5vw,56px)}
 .tile:hover{transform:translateY(-3px)}
 .tile[aria-pressed=true]{background:var(--rose);color:#fff}
@@ -204,10 +205,51 @@ p{margin:0}
 .again:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .sign{margin-top:4px}
 
+/* more cats */
+.lane{position:relative;height:58px;overflow:hidden;margin-top:-6px}
+.walker{position:absolute;bottom:0;left:-100px;width:88px;height:55px;animation:walk 12s linear infinite}
+.walker.parade{position:fixed;z-index:9;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);animation:walk 6.5s linear forwards}
+@keyframes walk{to{left:calc(100% + 20px)}}
+.walker .la,.walker .lb{transform-box:fill-box;transform-origin:50% 0;animation:leg .42s ease-in-out infinite alternate}
+.walker .lb{animation-delay:-.42s}
+@keyframes leg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+.walker .wt{transform-box:fill-box;transform-origin:100% 100%;animation:tail 1.2s ease-in-out infinite}
+.walker svg{width:100%;height:100%;animation:bob .21s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.peekbox{position:absolute;overflow:hidden;width:64px;height:46px;pointer-events:none}
+.peekbox svg{display:block;width:100%;height:100%;transform:translateY(62%);animation:peek 7s ease-in-out infinite;animation-delay:var(--pd,1.5s)}
+@keyframes peek{0%,50%,100%{transform:translateY(62%)}58%,88%{transform:translateY(6%)}}
+.peekbox.pop svg{animation:popup 1.8s ease-out both}
+@keyframes popup{0%{transform:translateY(62%)}18%,78%{transform:translateY(0)}100%{transform:translateY(62%)}}
+.frame{position:relative}
+.frame .peekbox{top:-44px;left:24px;--pd:1.2s}
+.boxtile{border-style:dashed;align-content:end;padding-bottom:8px}
+.boxtile .peekbox{position:relative;border-bottom:2.5px solid var(--rose);width:58%;height:auto;aspect-ratio:100/72}
+.boxtile .peekbox svg{--pd:2.5s}
+.meow{position:absolute;top:-6px;right:-4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:3px 8px;border-radius:10px 10px 10px 2px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.4);pointer-events:none;z-index:2}
+.meow.show{opacity:1;transform:none}
+.board{position:relative}
+.board .sitter{position:absolute;right:22px;top:-64px;width:56px;height:66px}
+.sleepy{position:relative;width:92px;height:52px;color:#EFE6EA;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s;align-self:center}
+.sleepy svg{width:100%;height:100%}
+.sleepy i{position:absolute;right:-6px;top:0;font:700 15px/1 Outfit,sans-serif;font-style:normal;color:var(--mint);opacity:0}
+.calm .sleepy{opacity:1;transform:none}
+.calm .sleepy i{animation:zz 2.4s ease-out infinite}
+.calm .sleepy i:nth-of-type(2){animation-delay:.8s}
+.calm .sleepy i:nth-of-type(3){animation-delay:1.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px) scale(1.2)}}
+.finale-art .face{opacity:0}
+.scene.on .finale-art .face{animation:rise .6s ease-out 2.7s forwards}
+.pawprint{position:fixed;z-index:8;width:30px;height:30px;margin:-15px 0 0 -15px;color:var(--rose);pointer-events:none;animation:paw .9s ease-out forwards}
+:root[data-tone=dark] .pawprint{color:#FFD6E5}
+@keyframes paw{0%{opacity:.85;transform:rotate(var(--pr)) scale(.4)}25%{opacity:.85;transform:rotate(var(--pr)) scale(1)}100%{opacity:0;transform:rotate(var(--pr)) scale(1)}}
+
 /* confetti */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 #confetti i{position:absolute;top:-60px;width:34px;height:34px;border:2px solid var(--rose);background:#fff;color:var(--rose);font:800 15px/30px Outfit,sans-serif;text-align:center;font-style:normal;border-radius:3px;animation:fall linear forwards}
 #confetti i.f{background:var(--rose);color:#fff}
+#confetti i.c{border:0;background:transparent;width:40px;height:38px}
+#confetti i.c svg{width:100%;height:100%}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 
 @media(max-width:859px){
@@ -261,6 +303,52 @@ p{margin:0}
     <circle cx="66" cy="107" r="5.5" fill="#58E0B5"/>
     <circle cx="66" cy="107" r="2.4" fill="#2A1A22"/>
   </symbol>
+  <symbol id="walk" viewBox="0 0 160 100">
+    <path class="wt" d="M38 44 C18 42 10 28 14 12" fill="none" stroke="#2A1A22" stroke-width="8" stroke-linecap="round"/>
+    <rect class="la" x="42" y="54" width="10" height="32" rx="5" fill="#2A1A22"/>
+    <rect class="lb" x="56" y="54" width="10" height="32" rx="5" fill="#3D2932"/>
+    <rect class="lb" x="98" y="54" width="10" height="32" rx="5" fill="#2A1A22"/>
+    <rect class="la" x="112" y="54" width="10" height="32" rx="5" fill="#3D2932"/>
+    <ellipse cx="78" cy="52" rx="46" ry="20" fill="#2A1A22"/>
+    <path d="M112 30 L113 8 L127 22 Z M131 22 L142 8 L141 32 Z" fill="#2A1A22"/>
+    <path d="M115 26 L116 15 L123 22 Z M134 22 L139 15 L139 27 Z" fill="#F2A3BF"/>
+    <circle cx="127" cy="38" r="18" fill="#2A1A22"/>
+    <ellipse class="eye" cx="134" cy="36" rx="2.6" ry="3.4" fill="#FBE4EC"/>
+    <path d="M142 42 l3 2 l-3 2 z" fill="#F2A3BF"/>
+  </symbol>
+  <symbol id="peek" viewBox="0 0 100 72">
+    <path d="M24 32 L28 4 L48 20 Z M76 32 L72 4 L52 20 Z" fill="#2A1A22"/>
+    <path d="M29 24 L31 12 L41 20 Z M71 24 L69 12 L59 20 Z" fill="#F2A3BF"/>
+    <circle cx="50" cy="44" r="28" fill="#2A1A22"/>
+    <ellipse class="eye" cx="40" cy="42" rx="3.6" ry="4.6" fill="#FBE4EC"/>
+    <ellipse class="eye" cx="60" cy="42" rx="3.6" ry="4.6" fill="#FBE4EC"/>
+    <path d="M47 51 h6 l-3 3.5 z" fill="#F2A3BF"/>
+    <ellipse cx="30" cy="70" rx="11" ry="7" fill="#3D2932"/>
+    <ellipse cx="70" cy="70" rx="11" ry="7" fill="#3D2932"/>
+  </symbol>
+  <symbol id="sleep" viewBox="0 0 120 64">
+    <path d="M22 48 C12 62 44 66 74 60" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="58" cy="44" rx="42" ry="18" fill="currentColor"/>
+    <path d="M82 30 L84 12 L96 24 Z M98 24 L108 12 L108 32 Z" fill="currentColor"/>
+    <path d="M85 26 L86 18 L92 24 Z M101 24 L105 18 L105 28 Z" fill="#F2A3BF"/>
+    <circle cx="95" cy="38" r="15" fill="currentColor"/>
+    <path d="M87 39 q3 3 6 0 M98 39 q3 3 6 0" fill="none" stroke="#2A1A22" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M94 44 h3 l-1.5 2 z" fill="#F2A3BF"/>
+  </symbol>
+  <symbol id="face" viewBox="0 0 60 56">
+    <path d="M8 24 L10 2 L26 14 Z M52 24 L50 2 L34 14 Z" fill="#2A1A22"/>
+    <circle cx="30" cy="32" r="22" fill="#2A1A22"/>
+    <ellipse cx="22" cy="30" rx="3" ry="4" fill="#FBE4EC"/>
+    <ellipse cx="38" cy="30" rx="3" ry="4" fill="#FBE4EC"/>
+    <path d="M27 38 h6 l-3 3 z" fill="#F2A3BF"/>
+  </symbol>
+  <symbol id="paw" viewBox="0 0 40 40">
+    <ellipse cx="20" cy="27" rx="9.5" ry="8" fill="currentColor"/>
+    <circle cx="9" cy="15" r="4.2" fill="currentColor"/>
+    <circle cx="16" cy="8.5" r="4.2" fill="currentColor"/>
+    <circle cx="24" cy="8.5" r="4.2" fill="currentColor"/>
+    <circle cx="31" cy="15" r="4.2" fill="currentColor"/>
+  </symbol>
 </svg>
 
 <div class="bar" id="bar" aria-hidden="true"></div>
@@ -283,6 +371,7 @@ p{margin:0}
         <div class="hyp rv" style="--d:6"><h1>Hypothesis</h1><svg class="cat" viewBox="0 0 120 140" role="img" aria-label="A black cat wearing a stethoscope"><use href="#cat"/></svg></div>
         <p class="lede rv" style="--d:7">A short study of one wrong DM, two strangers in two different cities, and a conversation that refused to end.</p>
         <button class="btn begin rv" style="--d:8" data-go="1">Start the experiment <span aria-hidden="true">→</span></button>
+        <div class="lane" aria-hidden="true"><div class="walker"><svg viewBox="0 0 160 100"><use href="#walk"/></svg></div></div>
       </div>
     </div>
   </section>
@@ -322,7 +411,7 @@ p{margin:0}
           <button class="el tile" data-k="2" aria-pressed="false"><span class="n">97</span><span class="s">Bk</span><span class="nm">Books</span></button>
           <button class="el tile" data-k="3" aria-pressed="false"><span class="n">100</span><span class="s">Fm</span><span class="nm">Films</span></button>
           <button class="el tile" data-k="4" aria-pressed="false"><span class="n">73</span><span class="s">Ta</span><span class="nm">Talks</span></button>
-          <div class="el" aria-hidden="true" style="border-style:dashed;opacity:.55"><span class="s">?</span><span class="nm">More data</span></div>
+          <button class="el boxtile" id="boxtile" aria-label="Schrödinger's box, a bonus note"><span class="n">?</span><span class="meow" id="meow">meow</span><span class="peekbox"><svg viewBox="0 0 100 72"><use href="#peek"/></svg></span><span class="nm">Schrödinger</span></button>
           <div class="notecard" aria-live="polite">
             <p class="small" id="noteTag"><b>0 of 5</b> elements read</p>
             <p class="hand" id="noteText">Tap each element to read its note. All five, then the story goes on.</p>
@@ -336,14 +425,14 @@ p{margin:0}
   <section class="scene g-pink s-ex" data-id="exhibit" data-bg="#F6D3E0" aria-label="Chapter 3, exhibit B">
     <div class="wrap two">
       <figure class="exhibit rv" style="--d:0">
-        <div class="frame"><img src="assets/love-hypothesis.jpg" width="1031" height="1563" alt="Poster for The Love Hypothesis: two people on a campus bench" decoding="async"><span class="hand" style="font-size:22px">exhibit B</span></div>
+        <div class="frame"><img src="assets/love-hypothesis.jpg" width="1031" height="1563" alt="Poster for The Love Hypothesis: two people on a campus bench" decoding="async"><span class="hand" style="font-size:22px">exhibit B</span><span class="peekbox" aria-hidden="true"><svg viewBox="0 0 100 72"><use href="#peek"/></svg></span></div>
         <div class="el" aria-hidden="true"><span class="n">1</span><span class="s">Lh</span><span class="nm">Favourite</span></div>
       </figure>
       <div class="copy">
-        <h2 class="rv" style="--d:2">Your favourite story starts with a mistake too</h2>
-        <p class="rv" style="--d:3">The Love Hypothesis, the movie and the Ali Hazelwood book. Olive kisses the first person she sees in a hallway so her best friend believes she is dating someone. That random moment becomes the whole story.</p>
-        <p class="rv" style="--d:4">Ours started with your DM to the wrong person. Smaller mistake. Same genre.</p>
-        <p class="tag rv" style="--d:5"><s>Fake dating.</s> Random start. Real chemistry.</p>
+        <h2 class="rv" style="--d:2">Exhibit B: your favourite movie</h2>
+        <p class="rv" style="--d:3">The Love Hypothesis, the movie and the Ali Hazelwood book. Scientists, a lab and a lot of chaos. Good taste, noted.</p>
+        <p class="rv" style="--d:4">Fun fact: it also starts with a random mistake. Ours was just a random “Hey”. Much less dramatic.</p>
+        <p class="tag rv" style="--d:5">Added to my watch list.</p>
       </div>
     </div>
   </section>
@@ -357,34 +446,37 @@ p{margin:0}
         <div class="digit"><span style="--dl:1.1s"><i>0</i><i>1</i></span></div>
         <b>Me</b><span></span><b>You</b>
         <p class="foot">Strangers league · day 3</p>
+        <svg class="cat sitter" viewBox="0 0 120 140" aria-hidden="true"><use href="#cat"/></svg>
       </div>
       <div class="copy">
         <p class="hand rv" style="--d:1">results</p>
         <h2 class="rv" style="--d:2">Score as strangers: 1 to 1</h2>
         <p class="rv" style="--d:3">A perfect tie. Nobody is winning yet.</p>
         <p class="rv" style="--d:4">In science, a tie is not an answer. It is a reason to run the experiment again.</p>
+        <p class="small rv ref" style="--d:5">Referee: one cat, completely neutral.</p>
       </div>
     </div>
   </section>
 
   <!-- 5 vitals -->
-  <section class="scene g-night s-vit" data-id="vitals" data-bg="#1E1419" data-tone="dark" aria-label="Chapter 5, vital signs">
+  <section class="scene g-night s-vit" data-id="vitals" data-bg="#1E1419" data-tone="dark" aria-label="Chapter 5, doctor's orders">
     <div class="wrap two">
       <div class="monitor rv" style="--d:0" id="monitor">
-        <div class="toast" id="toast"><div class="av">✉</div><div><b>New message</b>from you</div></div>
+        <div class="toast" id="toast"><div class="av">✉</div><div><b>New message</b>Take it easy</div></div>
         <div class="mon-top">
-          <div class="hr"><b id="bpm">72</b><small>bpm</small></div>
+          <div class="hr"><b id="bpm">124</b><small>bpm</small></div>
+          <div class="sleepy" id="sleepy" aria-hidden="true"><svg viewBox="0 0 120 64"><use href="#sleep"/></svg><i>z</i><i>z</i><i>z</i></div>
           <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
         </div>
         <svg class="ecg" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><g><path id="ecgPath"/></g></svg>
-        <div class="mon-foot"><span>Lead II</span><span id="monState">resting</span></div>
+        <div class="mon-foot"><span>Lead II</span><span id="monState">stressed</span></div>
       </div>
       <div class="copy">
-        <p class="hand rv" style="--d:1">vital signs</p>
-        <h2 class="rv" style="--d:2">A question for the future doctor</h2>
-        <p class="rv" style="--d:3">Resting heart rate: about 72. Then a notification from you shows up.</p>
-        <p class="rv" style="--d:4">Is this normal, or should I book an appointment?</p>
-        <p class="small rv" style="--d:5">I checked: 60 to 100 is a normal resting rate. 124 is not resting.</p>
+        <p class="hand rv" style="--d:1">doctor's orders</p>
+        <h2 class="rv" style="--d:2">Take it easy</h2>
+        <p class="rv" style="--d:3">Med school can push anyone's heart rate up. Then a message arrives: take it easy.</p>
+        <p class="rv" style="--d:4">A stranger's prescription: breathe, take breaks, pet a cat and stay away from windows.</p>
+        <p class="small rv" style="--d:5">A normal resting heart rate is 60 to 100 bpm. You know that better than me.</p>
       </div>
     </div>
   </section>
@@ -392,14 +484,16 @@ p{margin:0}
   <!-- 6 conclusion -->
   <section class="scene g-blush s-fin" data-id="finale" data-bg="#FBE4EC" aria-label="Conclusion">
     <div class="wrap two">
-      <svg class="finale-art rv" style="--d:0" viewBox="0 0 420 200" role="img" aria-label="A heartbeat line that turns into a heart, with the cat sitting beside it">
-        <path class="line" pathLength="1" d="M8 165 H86 l8 -12 l8 24 l10 -80 l10 92 l8 -24 H240 C205 135 180 110 180 82 C180 58 198 44 214 44 C228 44 238 54 240 66 C242 54 252 44 266 44 C282 44 300 58 300 82 C300 110 275 135 240 165 H318"/>
+      <svg class="finale-art rv" style="--d:0" viewBox="0 0 420 200" role="img" aria-label="A heartbeat line that turns into a cat face, with the cat sitting beside it">
+        <path class="line" pathLength="1" d="M8 165 H56 l8 -12 l8 24 l10 -80 l10 92 l8 -24 H160 L172 62 L204 104 H236 L268 62 L280 165 H318"/>
+        <g class="face"><ellipse cx="204" cy="132" rx="6" ry="8" fill="#2A1A22"/><ellipse cx="236" cy="132" rx="6" ry="8" fill="#2A1A22"/><path d="M215 146 h10 l-5 6 z" fill="#D6497E"/><path d="M186 146 h-26 M186 153 l-24 6 M254 146 h26 M254 153 l24 6" stroke="#D6497E" stroke-width="3" stroke-linecap="round"/></g>
         <use href="#cat" class="cat" x="318" y="60" width="96" height="112"/>
       </svg>
       <div class="copy">
         <p class="hand rv" style="--d:1">conclusion</p>
-        <h2 class="rv" style="--d:2">The wrong DM was the right one</h2>
-        <p class="rv" style="--d:3">Evidence so far: hours of talking, zero boring moments and one very impressed stranger. Do you accept the hypothesis?</p>
+        <h2 class="rv" style="--d:2">Random can be good</h2>
+        <p class="rv" style="--d:3">Hypothesis: one random “Hey” can start a pretty great conversation. Evidence so far: three days of chat, a lot of laughs and zero boring moments.</p>
+        <p class="rv" style="--d:3">Do you accept the hypothesis?</p>
         <div class="actions rv" style="--d:4">
           <button class="btn" id="yes">Accept hypothesis</button>
           <button class="btn ghost" id="more">Needs more data</button>
@@ -490,6 +584,7 @@ p{margin:0}
     const [sym, real, text] = notes[k];
     read.add(k);
     b.classList.add('seen');
+    if (k === 1 || read.size === notes.length) popCat(true);
     tiles.forEach(t => t.setAttribute('aria-pressed', t === b));
     noteText.classList.add('swap');
     clearTimeout(noteTimer);
@@ -504,6 +599,20 @@ p{margin:0}
       notecard.classList.toggle('done', allRead());
     }, 200);
   }));
+  const boxtile = document.getElementById('boxtile');
+  const boxPeek = boxtile.querySelector('.peekbox');
+  const meow = document.getElementById('meow');
+  function popCat(sayMeow) {
+    boxPeek.classList.remove('pop'); void boxPeek.offsetWidth; boxPeek.classList.add('pop');
+    clearTimeout(boxPeek._t); boxPeek._t = setTimeout(() => boxPeek.classList.remove('pop'), 1900);
+    if (sayMeow) { meow.classList.add('show'); later(() => meow.classList.remove('show'), 1500); }
+  }
+  boxtile.addEventListener('click', () => {
+    popCat(true);
+    tiles.forEach(t => t.setAttribute('aria-pressed', 'false'));
+    noteTag.textContent = 'Bonus · not one of the five · ' + read.size + ' of 5 read';
+    noteText.textContent = 'Schrödinger’s box. Until you open it, the cat is both asleep and judging you.';
+  });
   function nudgeNotes() {
     tiles.forEach((t, k) => {
       if (read.has(k)) return;
@@ -528,21 +637,22 @@ p{margin:0}
   const calm = ecg(150), fast = ecg(75);
   let raf;
   function playVitals() {
-    monitor.classList.remove('fast');
+    monitor.classList.add('fast');
+    monitor.classList.remove('calm');
     toast.classList.remove('show');
-    ecgPath.setAttribute('d', calm);
-    bpm.textContent = '72';
-    monState.textContent = 'resting';
+    ecgPath.setAttribute('d', fast);
+    bpm.textContent = '124';
+    monState.textContent = 'stressed';
     later(() => {
       toast.classList.add('show');
-      monitor.classList.add('fast');
-      ecgPath.setAttribute('d', fast);
-      monState.textContent = 'not resting';
+      monitor.classList.remove('fast');
+      ecgPath.setAttribute('d', calm);
       const t0 = performance.now();
       const step = now => {
-        const k = Math.min(1, (now - t0) / 1400);
-        bpm.textContent = Math.round(72 + 52 * (1 - (1 - k) ** 3));
+        const k = Math.min(1, (now - t0) / 2200);
+        bpm.textContent = Math.round(124 - 52 * (1 - (1 - k) ** 3));
         if (k < 1) raf = requestAnimationFrame(step);
+        else { monState.textContent = 'calm'; monitor.classList.add('calm'); }
       };
       raf = requestAnimationFrame(step);
     }, 2600);
@@ -556,11 +666,11 @@ p{margin:0}
   const confetti = document.getElementById('confetti');
   function rain() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const syms = ['L', 'O', 'V', 'E', 'Hi', 'Md', 'Ca', '1', '♥'];
+    const syms = ['Hi', 'Md', 'Ca', 'Bk', 'Fm', 'Ta', '1'];
     for (let n = 0; n < 36; n++) {
       const i = document.createElement('i');
-      i.textContent = syms[n % syms.length];
-      if (n % 3 === 0) i.className = 'f';
+      if (n % 3 === 0) { i.className = 'c'; i.innerHTML = '<svg viewBox="0 0 60 56"><use href="#face"/></svg>'; }
+      else { i.textContent = syms[n % syms.length]; if (n % 3 === 1) i.className = 'f'; }
       i.style.left = (Math.random() * 100) + 'vw';
       i.style.setProperty('--x', (Math.random() * 120 - 60) + 'px');
       i.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
@@ -570,13 +680,25 @@ p{margin:0}
       confetti.appendChild(i);
     }
   }
+  function parade() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [0, 700, 1300].forEach((d, n) => setTimeout(() => {
+      const w = document.createElement('div');
+      w.className = 'walker parade';
+      w.style.width = [96, 76, 60][n] + 'px'; w.style.height = [60, 48, 38][n] + 'px';
+      w.innerHTML = '<svg viewBox="0 0 160 100"><use href="#walk"/></svg>';
+      w.addEventListener('animationend', e => { if (e.target === w) w.remove(); });
+      confetti.appendChild(w);
+    }, d));
+  }
   yes.addEventListener('click', () => {
-    verdict.textContent = 'Hypothesis accepted. Next step: more data. Coffee, a movie, or a very long chat about the book. Your call, doctor.';
+    verdict.textContent = 'Hypothesis accepted. The experiment continues: more random chats, more cat stories and good luck with med school, future doctor.';
     yes.hidden = true; more.hidden = true; again.hidden = false;
     rain();
+    parade();
   });
   more.addEventListener('click', () => {
-    verdict.textContent = 'Fair. Good science takes time. I will keep collecting data, one conversation at a time.';
+    verdict.textContent = 'Fair. Good science takes time. More data coming, one random chat at a time.';
     more.hidden = true; yes.textContent = 'Okay, I accept'; again.hidden = false;
   });
   function resetFinale() {
@@ -648,6 +770,17 @@ p{margin:0}
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
   });
+
+  addEventListener('pointerdown', e => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pp = document.createElement('span');
+    pp.className = 'pawprint';
+    pp.style.left = e.clientX + 'px'; pp.style.top = e.clientY + 'px';
+    pp.style.setProperty('--pr', (Math.random() * 50 - 25) + 'deg');
+    pp.innerHTML = '<svg viewBox="0 0 40 40" width="30" height="30"><use href="#paw"/></svg>';
+    pp.addEventListener('animationend', () => pp.remove());
+    document.body.appendChild(pp);
+  }, { passive: true });
 
   go(0);
 }
