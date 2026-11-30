@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>The Random Hypothesis</title>
-<meta name="description" content="A short study of one wrong DM, two strangers and a conversation that refused to end.">
+<meta name="description" content="A short study of one wrong DM, two strangers in two different cities, and a conversation that refused to end.">
 <meta property="og:title" content="The Random Hypothesis">
-<meta property="og:description" content="A short study of one wrong DM, two strangers and a conversation that refused to end.">
+<meta property="og:description" content="A short study of one wrong DM, two strangers in two different cities, and a conversation that refused to end.">
 <meta property="og:image" content="https://migueraoui.github.io/Stranger/assets/og.png">
 <meta name="theme-color" content="#FBE4EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%23fff' stroke='%23D6497E' stroke-width='5'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='32' text-anchor='middle' fill='%23D6497E'%3ER%3C/text%3E%3C/svg%3E">
@@ -122,6 +122,7 @@ p{margin:0}
 .msg.her{align-self:flex-start;background:#F2EBEE;color:var(--ink);border-bottom-left-radius:6px;transform-origin:0 100%}
 .msg.redact i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.6);margin:4px 0;width:150px}
 .msg.redact i+i{width:96px}
+.msg.her.redact i{background:rgba(42,26,34,.16)}
 .msg.redact em{display:block;font-style:normal;font-size:13px;opacity:.9;margin-top:6px}
 .divider{align-self:center;font-size:13px;color:var(--muted);padding:6px 0;animation:pop .4s both}
 .typing{align-self:flex-start;background:#F2EBEE;border-radius:20px;padding:12px 14px;display:flex;gap:4px;animation:pop .3s both}
@@ -211,11 +212,14 @@ p{margin:0}
 @media(max-width:859px){
   .two{gap:20px}
   .copy{gap:10px}
-  .exhibit{margin:14px 18px 4px;justify-self:center}
+  .exhibit{margin:12px 18px 0;justify-self:center}
   .exhibit img{height:min(31svh,320px)}
   .exhibit .el{width:70px}
   .exhibit .el .s{font-size:30px}
   .finale-art{max-width:400px}
+  .phone{height:clamp(270px,38svh,360px)}
+  .msg{font-size:14px;padding:8px 12px}
+  .cap{margin-top:6px}
   .board{padding:18px 16px}
 }
 @media(max-height:700px) and (max-width:859px){
@@ -269,7 +273,7 @@ p{margin:0}
           <div class="el" style="--d:5"><span class="n">13</span><span class="s">M</span><span class="nm">Message</span></div>
         </div>
         <div class="hyp rv" style="--d:6"><h1>Hypothesis</h1><svg class="cat" viewBox="0 0 120 140" role="img" aria-label="A black cat wearing a stethoscope"><use href="#cat"/></svg></div>
-        <p class="lede rv" style="--d:7">A short study of one wrong DM, two strangers and a conversation that refused to end.</p>
+        <p class="lede rv" style="--d:7">A short study of one wrong DM, two strangers in two different cities, and a conversation that refused to end.</p>
         <button class="btn begin rv" style="--d:8" data-go="1">Start the experiment <span aria-hidden="true">→</span></button>
       </div>
     </div>
@@ -288,9 +292,10 @@ p{margin:0}
       </div>
       <div class="copy">
         <p class="hand rv" style="--d:1">experiment no. 1</p>
-        <h2 class="rv" style="--d:2">It started with a mistake</h2>
-        <p class="rv" style="--d:3">One wrong tap. Out of roughly 3 billion people on Instagram, the message landed on you.</p>
-        <p class="rv" style="--d:4">Statistically, that was not a plan. It was a very lucky accident.</p>
+        <h2 class="rv" style="--d:2">It started with your mistake</h2>
+        <p class="rv" style="--d:3">One wrong tap, and out of roughly 3 billion people on Instagram, your message landed on me.</p>
+        <p class="rv" style="--d:4">Then we talked about your work and mine, and found out we are not even from the same city.</p>
+        <p class="tag rv" style="--d:5">Different cities. Same conversation.</p>
       </div>
     </div>
   </section>
@@ -330,7 +335,7 @@ p{margin:0}
       <div class="copy">
         <h2 class="rv" style="--d:2">Your favourite story starts with a mistake too</h2>
         <p class="rv" style="--d:3">The Love Hypothesis, the movie and the Ali Hazelwood book. Olive kisses the first person she sees in a hallway so her best friend believes she is dating someone. That random moment becomes the whole story.</p>
-        <p class="rv" style="--d:4">Ours started with a DM to the wrong person. Smaller mistake. Same genre.</p>
+        <p class="rv" style="--d:4">Ours started with your DM to the wrong person. Smaller mistake. Same genre.</p>
         <p class="tag rv" style="--d:5"><s>Fake dating.</s> Random start. Real chemistry.</p>
       </div>
     </div>
@@ -394,7 +399,7 @@ p{margin:0}
         </div>
         <p id="verdict" aria-live="polite"></p>
         <button class="again" id="again" hidden>Read it again</button>
-        <p class="small sign rv" style="--d:5">From the stranger with the wrong DM</p>
+        <p class="small sign rv" style="--d:5">From the stranger who got your wrong DM</p>
       </div>
     </div>
   </section>
@@ -423,18 +428,18 @@ p{margin:0}
   /* chapter 1: the DM thread */
   const thread = document.getElementById('thread');
   const chat = [
-    [500, 'me', null],
-    [900, 'typing'],
-    [1500, 'her', 'Umm… I think that wasn’t meant for me?'],
-    [1300, 'me', 'It wasn’t. Sorry! …but hi.'],
-    [800, 'typing'],
-    [1300, 'her', 'hi :)'],
-    [1000, 'divider', '3 hours later'],
-    [700, 'her', 'ok wait'],
-    [500, 'her', 'I have to tell you about this book'],
-    [500, 'her', 'and the movie'],
-    [500, 'her', 'and my cat'],
-    [900, 'me', 'I’m listening.']
+    [500, 'her', null],
+    [1300, 'me', 'Hi… I think this was meant for someone else?'],
+    [700, 'typing'],
+    [1400, 'her', 'omg so sorry, wrong person!'],
+    [1200, 'me', 'No worries. …but hi :)'],
+    [1100, 'divider', 'a few hours later'],
+    [700, 'her', 'so that’s what med school is like'],
+    [1000, 'me', 'and that’s my work. Totally different worlds'],
+    [1000, 'me', 'wait, which city are you in?'],
+    [600, 'typing'],
+    [1300, 'her', 'not yours, apparently'],
+    [1100, 'her', 'ok but have you read The Love Hypothesis?']
   ];
   function playChat() {
     thread.textContent = '';
@@ -447,7 +452,7 @@ p{margin:0}
         const el = document.createElement('div');
         if (who === 'typing') { el.className = 'typing'; el.innerHTML = '<i></i><i></i><i></i>'; }
         else if (who === 'divider') { el.className = 'divider'; el.textContent = text; }
-        else if (text === null) { el.className = 'msg me redact'; el.innerHTML = '<i></i><i></i><em>sent to the wrong chat</em>'; }
+        else if (text === null) { el.className = 'msg ' + who + ' redact'; el.innerHTML = '<i></i><i></i><em>sent to the wrong chat</em>'; }
         else { el.className = 'msg ' + who; el.textContent = text; }
         thread.appendChild(el);
       }, t);
