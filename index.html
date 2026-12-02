@@ -200,7 +200,7 @@ p{margin:0}
 .g-mint .hand{color:#1D7A5E}
 .stairs{width:100%;max-width:460px;justify-self:center;overflow:visible}
 .stairs .st{fill:#fff;stroke:#1D7A5E;stroke-width:2.5}
-.stairs .num{font:700 14px Outfit,sans-serif;fill:#1D7A5E;text-anchor:middle}
+.stairs .num{font:700 12px Outfit,sans-serif;fill:#1D7A5E;text-anchor:middle}
 .stairs .flag{fill:var(--rose)}
 .stairs .flag-t{font:800 15px Outfit,sans-serif;fill:#fff}
 #climber{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
@@ -209,7 +209,7 @@ p{margin:0}
 .stairs .spark{opacity:0;transform-box:fill-box;transform-origin:center}
 .top .stairs .spark{animation:spark 1.4s ease-out .2s infinite}
 @keyframes spark{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
-.climb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.climb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .climb li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;opacity:.28;transition:opacity .5s}
 .climb li.on{opacity:1}
 .climb li b{width:28px;height:28px;border:2px solid #1D7A5E;color:#1D7A5E;border-radius:4px;display:grid;place-items:center;font:700 14px/1 Outfit,sans-serif}
@@ -508,24 +508,26 @@ p{margin:0}
   <!-- 6 don't lose hope -->
   <section class="scene g-mint s-steps" data-id="steps" data-bg="#E3F4EC" aria-label="Chapter 6, don't lose hope">
     <div class="wrap two">
-      <svg class="stairs rv" style="--d:0" viewBox="0 0 320 196" role="img" aria-label="A cat climbing five steps toward a flag that says Dr.">
+      <svg class="stairs rv" style="--d:0" viewBox="0 0 320 196" role="img" aria-label="A cat climbing seven steps, one for each year of med school, toward a flag that says Dr.">
         <g id="stairsG"></g>
-        <line x1="274" y1="58" x2="274" y2="8" stroke="#2A1A22" stroke-width="3" stroke-linecap="round"/>
-        <path class="flag" d="M276 9 h38 l-8 11 l8 11 h-38 z"/>
-        <text class="flag-t" x="283" y="25">Dr.</text>
-        <g class="spark"><path d="M248 30 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#F2C14E"/></g>
-        <g class="spark" style="animation-delay:.6s"><path d="M300 54 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" fill="#F2C14E"/></g>
-        <g id="climber"><g class="hopper"><use href="#cat" width="44" height="52"/></g></g>
+        <line x1="268" y1="48" x2="268" y2="4" stroke="#2A1A22" stroke-width="3" stroke-linecap="round"/>
+        <path class="flag" d="M270 5 h40 l-8 11 l8 11 h-40 z"/>
+        <text class="flag-t" x="277" y="21">Dr.</text>
+        <g class="spark"><path d="M250 22 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#F2C14E"/></g>
+        <g class="spark" style="animation-delay:.6s"><path d="M298 46 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" fill="#F2C14E"/></g>
+        <g id="climber"><g class="hopper"><use href="#cat" width="36" height="42"/></g></g>
       </svg>
       <div class="copy">
-        <p class="hand rv" style="--d:1">one more thing</p>
+        <p class="hand rv" style="--d:1">7 years, step by step</p>
         <h2 class="rv" style="--d:2">Don't lose hope</h2>
         <ol class="climb" id="climb">
           <li><b>1</b><span>Maybe you just need a little break.</span></li>
           <li><b>2</b><span>You made it this far, and that is not easy.</span></li>
-          <li><b>3</b><span>Being major de promo in med school is hard. Don't let professors make you doubt yourself.</span></li>
-          <li><b>4</b><span>Take it easy. Step by step.</span></li>
-          <li><b>5</b><span>You can do it on your own.</span></li>
+          <li><b>3</b><span>Being major de promo in med school is hard.</span></li>
+          <li><b>4</b><span>Don't let professors make you doubt yourself.</span></li>
+          <li><b>5</b><span>Take it easy.</span></li>
+          <li><b>6</b><span>Step by step.</span></li>
+          <li><b>7</b><span>You can do it on your own.</span></li>
         </ol>
         <p class="hand wish rv" style="--d:4">W lah yewf9ak</p>
       </div>
@@ -708,14 +710,14 @@ p{margin:0}
   const hopper = climber.querySelector('.hopper');
   const climbLis = [...document.querySelectorAll('#climb li')];
   const stepsScene = document.querySelector('.s-steps');
-  const STEP = { x0: 14, w: 52, rise: 26, base: 188 };
+  const STEP = { x0: 16, w: 36, rise: 20, base: 188, cat: 36, catH: 41 };
   const stepTop = k => STEP.base - (k + 1) * STEP.rise;
   stairsG.innerHTML = climbLis.map((_, k) => {
     const x = STEP.x0 + k * STEP.w, y = stepTop(k);
-    return `<rect class="st" x="${x}" y="${y}" width="${STEP.w}" height="${STEP.base - y}" rx="3"/><text class="num" x="${x + STEP.w / 2}" y="${y + 20}">${k + 1}</text>`;
+    return `<rect class="st" x="${x}" y="${y}" width="${STEP.w}" height="${STEP.base - y}" rx="3"/><text class="num" x="${x + STEP.w / 2}" y="${y + 15}">${k + 1}</text>`;
   }).join('');
   const placeCat = k => {
-    const x = STEP.x0 + k * STEP.w + (STEP.w - 44) / 2, y = stepTop(k) - 50;
+    const x = STEP.x0 + k * STEP.w + (STEP.w - STEP.cat) / 2, y = stepTop(k) - STEP.catH;
     climber.setAttribute('transform', `translate(${x} ${y})`);
     climber.style.transform = `translate(${x}px, ${y}px)`;
   };
@@ -730,7 +732,7 @@ p{margin:0}
       hopper.classList.remove('hop'); void hopper.getBBox(); hopper.classList.add('hop');
       li.classList.add('on');
       if (k === climbLis.length - 1) later(() => stepsScene.classList.add('top'), 600);
-    }, 700 + k * 1300));
+    }, 700 + k * 1100));
   }
   placeCat(0);
 
