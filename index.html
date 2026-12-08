@@ -36,6 +36,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2{font-family:Outfit,"DM Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,4.6vw,52px)}
 p{margin:0}
+.ages span{display:block}
+.ages .from{color:var(--rose-d);margin-top:2px}
+.ages .age-live{display:inline}
 .hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;color:var(--rose);font-size:26px;line-height:1.1}
 .small{font-size:14px;color:var(--muted)}
 
@@ -288,6 +291,8 @@ p{margin:0}
   .exhibit .el .s{font-size:30px}
   .finale-art{max-width:400px}
   .cover{gap:11px}
+  .ages{font-size:21px}
+  .tiles .el{aspect-ratio:1.2}
   .lane{height:46px}
   .lane .walker{width:72px;height:45px}
   .phone{height:clamp(290px,44svh,380px);border-width:8px}
@@ -384,7 +389,7 @@ p{margin:0}
   <section class="scene g-blush s-cover on" data-id="cover" data-bg="#FBE4EC" aria-label="Cover">
     <div class="wrap">
       <div class="cover">
-        <p class="hand rv" style="--d:0">for a future doctor,<br>aged <span class="age-live">19 years, 6 months and 9 days</span></p>
+        <p class="hand rv ages" style="--d:0"><span>for a future doctor, aged <span class="age-live" data-born="2007-05-29">19 years, 6 months and 10 days</span></span><span class="from">from a stranger, aged <span class="age-live" data-born="2001-08-07">25 years, 4 months and 2 days</span></span></p>
         <h1 class="the rv" style="--d:1">The</h1>
         <div class="tiles" aria-label="Random">
           <div class="el" style="--d:0"><span class="n">18</span><span class="s">R</span><span class="nm">Reply</span></div>
@@ -428,7 +433,7 @@ p{margin:0}
       <div class="copy">
         <p class="hand rv" style="--d:0">field notes</p>
         <h2 class="rv" style="--d:1">Observations on a stranger</h2>
-        <p class="rv" style="--d:2">Subject is a future doctor, major de promo, aged <b class="age-live" id="age" style="white-space:nowrap">19 years, 6 months and 9 days</b>, with excellent taste. Five elements identified so far. Tap one to read the note.</p>
+        <p class="rv" style="--d:2">Subject is a future doctor, major de promo, aged <b class="age-live" id="age" data-born="2007-05-29" style="white-space:nowrap">19 years, 6 months and 10 days</b>, with excellent taste. Five elements identified so far. Tap one to read the note.</p>
       </div>
       <div class="notes rv" style="--d:3">
         <div class="ptable" role="group" aria-label="Elements">
@@ -672,19 +677,20 @@ p{margin:0}
 
   /* live age, recalculated from the viewer's own date */
   const ageEls = document.querySelectorAll('.age-live');
-  const BORN = { y: 2007, m: 5, d: 29 };
+
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-  function ageText(now) {
-    let y = now.getFullYear() - BORN.y, m = now.getMonth() + 1 - BORN.m, d = now.getDate() - BORN.d;
+  function ageText(born, now) {
+    const [by, bm, bd] = born.split('-').map(Number);
+    let y = now.getFullYear() - by, m = now.getMonth() + 1 - bm, d = now.getDate() - bd;
     if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
     if (m < 0) { y--; m += 12; }
-    if (m === 0 && d === 0) return y + ' years old today. Happy birthday!';
+    if (m === 0 && d === 0) return 'exactly ' + y + ' years (happy birthday!)';
     const parts = [plural(y, 'year')];
     if (m) parts.push(plural(m, 'month'));
     if (d) parts.push(plural(d, 'day'));
     return parts.length === 3 ? parts[0] + ', ' + parts[1] + ' and ' + parts[2] : parts.join(' and ');
   }
-  const tickAge = () => { const t = ageText(new Date()); ageEls.forEach(el => { el.textContent = t; }); };
+  const tickAge = () => { const now = new Date(); ageEls.forEach(el => { el.textContent = ageText(el.dataset.born, now); }); };
   tickAge();
   setInterval(tickAge, 60000);
 
