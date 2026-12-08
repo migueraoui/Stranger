@@ -425,7 +425,7 @@ p{margin:0}
       <div class="copy">
         <p class="hand rv" style="--d:0">field notes</p>
         <h2 class="rv" style="--d:1">Observations on a stranger</h2>
-        <p class="rv" style="--d:2">Subject is a future doctor, major de promo, with excellent taste. Five elements identified so far. Tap one to read the note.</p>
+        <p class="rv" style="--d:2">Subject is a future doctor, major de promo, aged <b id="age" style="white-space:nowrap">19 years, 6 months and 9 days</b>, with excellent taste. Five elements identified so far. Tap one to read the note.</p>
       </div>
       <div class="notes rv" style="--d:3">
         <div class="ptable" role="group" aria-label="Elements">
@@ -666,6 +666,24 @@ p{margin:0}
     noteTag.textContent = 'Bonus · not one of the five · ' + read.size + ' of 5 read';
     noteText.textContent = 'Schrödinger’s box. Until you open it, the cat is both asleep and judging you.';
   });
+
+  /* live age, recalculated from the viewer's own date */
+  const ageEl = document.getElementById('age');
+  const BORN = { y: 2007, m: 5, d: 29 };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  function ageText(now) {
+    let y = now.getFullYear() - BORN.y, m = now.getMonth() + 1 - BORN.m, d = now.getDate() - BORN.d;
+    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    if (m === 0 && d === 0) return y + ' years old today. Happy birthday!';
+    const parts = [plural(y, 'year')];
+    if (m) parts.push(plural(m, 'month'));
+    if (d) parts.push(plural(d, 'day'));
+    return parts.length === 3 ? parts[0] + ', ' + parts[1] + ' and ' + parts[2] : parts.join(' and ');
+  }
+  const tickAge = () => { ageEl.textContent = ageText(new Date()); };
+  tickAge();
+  setInterval(tickAge, 60000);
 
   /* chapter 5: vitals */
   const ecgPath = document.getElementById('ecgPath');
