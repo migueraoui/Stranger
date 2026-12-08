@@ -287,6 +287,9 @@ p{margin:0}
   .exhibit .el{width:70px}
   .exhibit .el .s{font-size:30px}
   .finale-art{max-width:400px}
+  .cover{gap:11px}
+  .lane{height:46px}
+  .lane .walker{width:72px;height:45px}
   .phone{height:clamp(290px,44svh,380px);border-width:8px}
   .ph-top{padding:10px 12px 8px}
   .ph-bot{margin:6px 10px 10px;padding:7px 12px}
@@ -381,7 +384,7 @@ p{margin:0}
   <section class="scene g-blush s-cover on" data-id="cover" data-bg="#FBE4EC" aria-label="Cover">
     <div class="wrap">
       <div class="cover">
-        <p class="hand rv" style="--d:0">for a future doctor</p>
+        <p class="hand rv" style="--d:0">for a future doctor,<br>aged <span class="age-live">19 years, 6 months and 9 days</span></p>
         <h1 class="the rv" style="--d:1">The</h1>
         <div class="tiles" aria-label="Random">
           <div class="el" style="--d:0"><span class="n">18</span><span class="s">R</span><span class="nm">Reply</span></div>
@@ -425,7 +428,7 @@ p{margin:0}
       <div class="copy">
         <p class="hand rv" style="--d:0">field notes</p>
         <h2 class="rv" style="--d:1">Observations on a stranger</h2>
-        <p class="rv" style="--d:2">Subject is a future doctor, major de promo, aged <b id="age" style="white-space:nowrap">19 years, 6 months and 9 days</b>, with excellent taste. Five elements identified so far. Tap one to read the note.</p>
+        <p class="rv" style="--d:2">Subject is a future doctor, major de promo, aged <b class="age-live" id="age" style="white-space:nowrap">19 years, 6 months and 9 days</b>, with excellent taste. Five elements identified so far. Tap one to read the note.</p>
       </div>
       <div class="notes rv" style="--d:3">
         <div class="ptable" role="group" aria-label="Elements">
@@ -668,7 +671,7 @@ p{margin:0}
   });
 
   /* live age, recalculated from the viewer's own date */
-  const ageEl = document.getElementById('age');
+  const ageEls = document.querySelectorAll('.age-live');
   const BORN = { y: 2007, m: 5, d: 29 };
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   function ageText(now) {
@@ -681,7 +684,7 @@ p{margin:0}
     if (d) parts.push(plural(d, 'day'));
     return parts.length === 3 ? parts[0] + ', ' + parts[1] + ' and ' + parts[2] : parts.join(' and ');
   }
-  const tickAge = () => { ageEl.textContent = ageText(new Date()); };
+  const tickAge = () => { const t = ageText(new Date()); ageEls.forEach(el => { el.textContent = t; }); };
   tickAge();
   setInterval(tickAge, 60000);
 
