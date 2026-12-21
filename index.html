@@ -208,6 +208,30 @@ p{margin:0}
 
 /* steps: don't lose hope */
 .g-mint{background:#E3F4EC}
+.g-sky{background:#121A33;color:#F1EEF7}
+.g-sky .hand{color:#F2A3BF}
+.g-sky .small{color:#B7B9D6}
+.sky{width:100%;max-width:560px;justify-self:center;overflow:visible}
+.sky .star{fill:#fff}
+.sky .tw{transform-box:fill-box;transform-origin:center;animation:twinkle 3s ease-in-out infinite;animation-delay:var(--tw)}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.6)}}
+.sky .track{stroke:#3A4470;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;fill:none}
+.sky .prog{stroke:#F2A3BF;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+.scene.on .sky .prog{animation:draw 6s linear .6s forwards}
+.sky .dot{fill:#fff}
+.scene.on .sky .dot{animation:travel 6s linear .6s both}
+@keyframes travel{from{transform:translateX(0)}to{transform:translateX(330px)}}
+.sky .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.scene.on .sky .bub{animation:bubpop .45s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--t)}
+@keyframes bubpop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.sky .lbl{font:500 15px 'DM Sans',sans-serif;fill:#B7B9D6}
+.sky .big{font:700 17px Outfit,sans-serif;fill:#fff}
+.sky .sun{transform-box:fill-box;transform-origin:center;opacity:0}
+.scene.on .sky .sun{animation:sunrise 1.4s ease-out 6.4s both}
+@keyframes sunrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sky .still{opacity:0}
+.scene.on .sky .still{animation:rise .6s ease-out 6.9s both}
+.sky .mooncat{color:#FFFFFF}
 .g-mint .hand{color:#1D7A5E}
 .stairs{width:100%;max-width:460px;justify-self:center;overflow:visible}
 .stairs .st{fill:#fff;stroke:#1D7A5E;stroke-width:2.5}
@@ -557,7 +581,35 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 7 conclusion -->
+  <!-- 7 the longest night -->
+  <section class="scene g-sky s-night" data-id="night" data-bg="#121A33" data-tone="dark" aria-label="Chapter 7, the longest night">
+    <div class="wrap two">
+      <svg class="sky rv" style="--d:0" viewBox="0 0 400 270" role="img" aria-label="A night sky with a crescent moon and a sleeping cat on it. A line runs from talking to falling asleep, with chat bubbles all along it.">
+        <defs><mask id="crescent"><rect width="400" height="270" fill="#fff"/><circle cx="342" cy="52" r="32" fill="#000"/></mask></defs>
+        <g id="stars"></g>
+        <circle cx="322" cy="66" r="38" fill="#F2A3BF" mask="url(#crescent)"/>
+        <svg class="mooncat" x="284" y="70" width="64" height="35" viewBox="0 0 120 64" aria-hidden="true"><use href="#sleep"/></svg>
+        <text class="big" x="200" y="138" text-anchor="middle">the longest night of the year</text>
+        <g id="bubs"></g>
+        <path class="track" d="M35 214 H365"/>
+        <path class="prog" pathLength="1" d="M35 214 H365"/>
+        <g class="sun"><text class="big" x="372" y="200" style="fill:#F2A3BF;font-size:15px">z</text><text class="big" x="382" y="186" style="fill:#F2A3BF;font-size:19px">z</text><text class="big" x="394" y="168" style="fill:#F2A3BF;font-size:23px">z</text></g>
+        <circle class="dot" cx="35" cy="214" r="6"/>
+        <text class="lbl" x="35" y="246" text-anchor="start">talking</text>
+        <text class="lbl" x="365" y="246" text-anchor="end">fell asleep</text>
+        <text class="lbl still" x="200" y="246" text-anchor="middle" style="fill:#F2A3BF;font-weight:700">lost track of time</text>
+      </svg>
+      <div class="copy">
+        <p class="hand rv" style="--d:1">21 December 2026</p>
+        <h2 class="rv" style="--d:2">From random to the longest night</h2>
+        <p class="rv" style="--d:3">21 December, the longest night of the year. We talked until we fell asleep, and lost track of time.</p>
+        <p class="rv" style="--d:4">One random “Hey” turned into the best thing that happened to us this year.</p>
+        <p class="small rv" style="--d:5">Even the cat fell asleep before we did.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 conclusion -->
   <section class="scene g-blush s-fin" data-id="finale" data-bg="#FBE4EC" aria-label="Conclusion">
     <div class="wrap two">
       <svg class="finale-art rv" style="--d:0" viewBox="0 0 420 200" role="img" aria-label="A heartbeat line that turns into a cat face, with the cat sitting beside it">
@@ -788,6 +840,26 @@ p{margin:0}
     }, 700 + k * 1100));
   }
   placeCat(0);
+
+  /* chapter 7: the longest night */
+  {
+    let seed = 2112;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const stars = [];
+    for (let n = 0; n < 46; n++) {
+      const x = rnd() * 400, y = rnd() * 130, r = .6 + rnd() * 1.3;
+      if (Math.hypot(x - 322, y - 66) < 50 || (y > 108 && x > 100 && x < 300)) continue;
+      stars.push(`<circle class="star${n % 3 === 0 ? ' tw' : ''}" style="--tw:${(rnd() * 3).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/>`);
+    }
+    document.getElementById('stars').innerHTML = stars.join('');
+    const bubs = [];
+    for (let k = 0; k < 11; k++) {
+      const f = (k + .5) / 11, x = 35 + f * 330, up = k % 2 ? 20 : 42, me = k % 2 === 0;
+      const fill = me ? '#D6497E' : '#FFFFFF', ink = me ? '#FFFFFF' : '#121A33';
+      bubs.push(`<g class="bub" style="--t:${(.6 + f * 6).toFixed(2)}s"><rect x="${x - 15}" y="${214 - up - 16}" width="30" height="18" rx="7" fill="${fill}"/><path d="M${x - 3} ${214 - up + 2} l3 6 l3 -6 z" fill="${fill}"/><circle cx="${x - 6}" cy="${214 - up - 7}" r="1.8" fill="${ink}"/><circle cx="${x}" cy="${214 - up - 7}" r="1.8" fill="${ink}"/><circle cx="${x + 6}" cy="${214 - up - 7}" r="1.8" fill="${ink}"/></g>`);
+    }
+    document.getElementById('bubs').innerHTML = bubs.join('');
+  }
 
   /* conclusion */
   const verdict = document.getElementById('verdict');
