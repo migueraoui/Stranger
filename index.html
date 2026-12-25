@@ -175,6 +175,8 @@ p{margin:0}
 @keyframes roll{0%{transform:none}35%,60%{transform:translateY(-1em)}100%{transform:translateY(-2em)}}
 .scene.on .digit.three span{animation-name:roll3;animation-duration:3.6s}
 .scene.on .digit.five span{animation-name:roll5;animation-duration:4.6s}
+.scene.on .digit.eight span{animation-name:roll8;animation-duration:5.2s}
+@keyframes roll8{0%{transform:none}8.5%,14.5%{transform:translateY(-1em)}21.0%,27.0%{transform:translateY(-2em)}33.5%,39.5%{transform:translateY(-3em)}46.0%,52.0%{transform:translateY(-4em)}58.5%,64.5%{transform:translateY(-5em)}71.0%,77.0%{transform:translateY(-6em)}83.5%,89.5%{transform:translateY(-7em)}100%{transform:translateY(-8em)}}
 @keyframes roll5{0%{transform:none}12%,20%{transform:translateY(-1em)}32%,40%{transform:translateY(-2em)}52%,60%{transform:translateY(-3em)}72%,80%{transform:translateY(-4em)}100%{transform:translateY(-5em)}}
 @keyframes roll3{0%{transform:none}22%,38%{transform:translateY(-1em)}58%,74%{transform:translateY(-2em)}100%{transform:translateY(-3em)}}
 .dash{font-family:Outfit,sans-serif;font-weight:500;font-size:clamp(60px,10vw,110px);line-height:1;opacity:.6}
@@ -252,6 +254,9 @@ p{margin:0}
 @media(max-width:859px){.s-steps .copy p,.climb li{font-size:16px}.stairs{max-width:340px}}
 
 /* finale */
+.common{display:grid;gap:6px}
+.common ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.common li{background:#fff;border:2px solid var(--rose);color:var(--rose-d);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;line-height:1.3}
 .finale-art{width:100%;max-width:520px;justify-self:center}
 .finale-art .line{fill:none;stroke:var(--rose);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .scene.on .finale-art .line{animation:draw 2.6s cubic-bezier(.6,.1,.3,1) .3s forwards}
@@ -321,10 +326,15 @@ p{margin:0}
   .exhibit img{height:min(31svh,320px)}
   .exhibit .el{width:70px}
   .exhibit .el .s{font-size:30px}
-  .finale-art{max-width:400px}
+  .finale-art{max-width:290px}
+  .s-fin .actions{flex-wrap:nowrap;gap:8px}
+  .s-fin .btn{padding:12px 14px;font-size:15px;min-height:46px;white-space:nowrap}
+  .common li{font-size:13px;padding:4px 10px}
+  .s-fin .copy{gap:9px}
   .cover{gap:11px}
   .s-score .digit{font-size:92px}
   .s-score .board{padding:14px 16px}
+  .board .sitter{top:auto;bottom:6px;right:10px;width:40px;height:47px}
   .log li{font-size:14px;padding:5px 0}
   .ages{font-size:21px}
   .tiles .el{aspect-ratio:1.2}
@@ -506,17 +516,17 @@ p{margin:0}
   <!-- 4 score -->
   <section class="scene g-rose s-score" data-id="score" data-bg="#B8315F" data-tone="dark" aria-label="Chapter 4, the score">
     <div class="wrap two">
-      <div class="board rv" style="--d:0" role="img" aria-label="Score: me 3, you 5">
+      <div class="board rv" style="--d:0" role="img" aria-label="Score: me 3, you 8">
         <div class="digit three"><span style="--dl:1.4s"><i>0</i><i>1</i><i>2</i><i>3</i></span></div>
         <div class="dash" aria-hidden="true">–</div>
-        <div class="digit five"><span style="--dl:.5s"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></div>
+        <div class="digit eight"><span style="--dl:.5s"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></span></div>
         <b>Me</b><span></span><b>You</b>
         <p class="foot">Strangers league · day <span class="day-live">17</span></p>
         <svg class="cat sitter" viewBox="0 0 120 140" aria-hidden="true"><use href="#cat"/></svg>
       </div>
       <div class="copy">
         <p class="hand rv" style="--d:1">results</p>
-        <h2 class="rv" style="--d:2">Score as strangers: you lead <span style="white-space:nowrap">5 to 3</span></h2>
+        <h2 class="rv" style="--d:2">Score as strangers: you lead <span style="white-space:nowrap">8 to 3</span></h2>
         <ol class="log rv" style="--d:3" aria-label="How the score happened, me first, you second">
           <li><b>1–1</b><span>We started talking</span></li>
           <li><b>2–2</b><span>We learned each other's names</span></li>
@@ -524,8 +534,9 @@ p{margin:0}
           <li class="me"><b>3–3</b><span>I found out your birthday</span></li>
           <li class="you"><b>3–4</b><span>You scored, and I forgot why. Still counts</span></li>
           <li class="you"><b>3–5</b><span>You learned something new about my mom</span></li>
+          <li class="you"><b>3–8</b><span>Three more points to you. Nobody knows why</span></li>
         </ol>
-        <p class="small rv ref" style="--d:4">Referee: one cat. Still neutral, just bad at taking notes.</p>
+        <p class="small rv ref" style="--d:4">Referee: one cat. Still neutral, and it has stopped asking why.</p>
       </div>
     </div>
   </section>
@@ -621,6 +632,7 @@ p{margin:0}
         <p class="hand rv" style="--d:1">conclusion</p>
         <h2 class="rv" style="--d:2">Random can be good</h2>
         <p class="rv" style="--d:3">Hypothesis: one random “Hey” can start a pretty great conversation. Evidence so far: <span class="day-live">17</span> days of chat, a lot of laughs and zero boring moments.</p>
+        <div class="common rv" style="--d:3"><p class="small">Things we have in common so far</p><ul><li>Born on a Tuesday</li><li>Kept a random chat going</li><li>Fell asleep mid-chat on the longest night</li></ul></div>
         <p class="rv" style="--d:3">Do you accept the hypothesis?</p>
         <div class="actions rv" style="--d:4">
           <button class="btn" id="yes">Accept hypothesis</button>
