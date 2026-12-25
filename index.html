@@ -253,6 +253,34 @@ p{margin:0}
 .climb li.on b{background:#1D7A5E;color:#fff}
 @media(max-width:859px){.s-steps .copy p,.climb li{font-size:16px}.stairs{max-width:340px}}
 
+/* born on a Tuesday */
+.g-sun{background:#FFF0C7}
+.g-sun .hand{color:var(--rose-d)}
+.tues{display:grid;gap:14px;width:100%;max-width:470px;justify-self:center}
+.cals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;perspective:800px}
+.cal{position:relative;background:#fff;border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 16px 30px -20px rgba(42,26,34,.55)}
+.cal-top{background:var(--rose);color:#fff;font-weight:700;font-size:15px;padding:16px 8px 10px}
+.cal::before,.cal::after{content:"";position:absolute;top:6px;width:9px;height:9px;border-radius:50%;background:#FFF0C7}
+.cal::before{left:26%}.cal::after{right:26%}
+.cal-d{display:block;font:800 clamp(60px,9vw,100px)/1 Outfit,sans-serif;color:var(--ink);margin-top:10px;letter-spacing:-.03em}
+.cal-m{display:block;font-weight:700;color:var(--rose-d);font-size:16px}
+.wk{height:1.3em;overflow:hidden;font:800 21px/1.3em Outfit,sans-serif;margin:8px 0 14px}
+.wk span{display:flex;flex-direction:column}
+.wk i{font-style:normal;color:var(--muted)}
+.wk i:last-child{color:var(--rose)}
+.scene.on .cal{animation:flip .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * 160ms + 200ms)}
+.scene.on .wk span{animation:rollwk 2.4s cubic-bezier(.5,0,.2,1) both;animation-delay:var(--dl)}
+@keyframes rollwk{0%{transform:none}9%,17%{transform:translateY(-1.3em)}23%,31%{transform:translateY(-2.6em)}37%,45%{transform:translateY(-3.9em)}51%,59%{transform:translateY(-5.2em)}65%,73%{transform:translateY(-6.5em)}79%,87%{transform:translateY(-7.8em)}100%{transform:translateY(-7.8em)}}
+.week{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:50px}
+.week i{font-style:normal;background:rgba(255,255,255,.75);border-radius:10px;padding:10px 0;text-align:center;font-weight:700;font-size:14px;color:var(--muted)}
+.scene.on .week .tue{animation:tuelit .5s cubic-bezier(.2,.9,.3,1.4) 3.6s both}
+@keyframes tuelit{to{background:var(--rose);color:#fff;transform:scale(1.14)}}
+.tcat{position:absolute;bottom:calc(100% + 2px);left:calc((100% - 36px) / 7 * 1.5 + 6px);width:44px;height:52px;transform:translateX(-50%)}
+.scene.on .tcat{animation:catdrop .6s cubic-bezier(.2,.9,.3,1.3) 3.9s both}
+@keyframes catdrop{from{opacity:0;transform:translate(-50%,-34px)}to{opacity:1;transform:translate(-50%,0)}}
+.tues .cap{margin-top:0}
+.s-tue .bday b{color:var(--rose-d)}
+
 /* finale */
 .common{display:grid;gap:6px}
 .common ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -335,6 +363,12 @@ p{margin:0}
   .s-score .digit{font-size:92px}
   .s-score .board{padding:14px 16px}
   .board .sitter{top:auto;bottom:6px;right:10px;width:40px;height:47px}
+  .tues{gap:10px}
+  .cal-top{padding:14px 8px 8px}
+  .cal-d{font-size:54px;margin-top:6px}
+  .wk{margin:4px 0 10px}
+  .week{margin-top:46px}
+  .s-tue .copy{gap:9px}
   .log li{font-size:14px;padding:5px 0}
   .ages{font-size:21px}
   .tiles .el{aspect-ratio:1.2}
@@ -541,8 +575,29 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 5 vitals -->
-  <section class="scene g-night s-vit" data-id="vitals" data-bg="#1E1419" data-tone="dark" aria-label="Chapter 5, doctor's orders">
+  <!-- 5 born on a Tuesday -->
+  <section class="scene g-sun s-tue" data-id="tuesday" data-bg="#FFF0C7" aria-label="Chapter 5, born on a Tuesday">
+    <div class="wrap two">
+      <div class="tues rv" style="--d:0" role="img" aria-label="Two calendar pages. You: 29 May 2007, a Tuesday. Me: 7 August 2001, also a Tuesday. A cat sits on Tuesday in the week below.">
+        <div class="cals">
+          <div class="cal" style="--d:0"><div class="cal-top">You · 2007</div><b class="cal-d">29</b><span class="cal-m">May</span><div class="wk"><span style="--dl:.9s"><i>Wednesday</i><i>Thursday</i><i>Friday</i><i>Saturday</i><i>Sunday</i><i>Monday</i><i>Tuesday</i></span></div></div>
+          <div class="cal" style="--d:1"><div class="cal-top">Me · 2001</div><b class="cal-d">7</b><span class="cal-m">August</span><div class="wk"><span style="--dl:1.4s"><i>Wednesday</i><i>Thursday</i><i>Friday</i><i>Saturday</i><i>Sunday</i><i>Monday</i><i>Tuesday</i></span></div></div>
+        </div>
+        <div class="week"><i>Mon</i><i class="tue">Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i><svg class="cat tcat" viewBox="0 0 120 140" aria-hidden="true"><use href="#cat"/></svg></div>
+        <p class="small cap">Two birthdays, 2001 and 2007, one weekday</p>
+      </div>
+      <div class="copy">
+        <p class="hand rv" style="--d:1">same day, different years</p>
+        <h2 class="rv" style="--d:2">Both born on a Tuesday</h2>
+        <p class="rv" style="--d:3">You were born on a Tuesday. So was I. Different years, different cities, same day of the week.</p>
+        <p class="rv" style="--d:4">A week has 7 days, so the chance was 1 in 7. Random strikes again.</p>
+        <p class="small rv bday" style="--d:5" id="bdayNext">Your next birthday is in <b>158 days</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 vitals -->
+  <section class="scene g-night s-vit" data-id="vitals" data-bg="#1E1419" data-tone="dark" aria-label="Chapter 6, doctor's orders">
     <div class="wrap two">
       <div class="monitor rv" style="--d:0" id="monitor">
         <div class="toast" id="toast"><div class="av">✉</div><div><b>New message</b>Take it easy</div></div>
@@ -564,8 +619,8 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 6 don't lose hope -->
-  <section class="scene g-mint s-steps" data-id="steps" data-bg="#E3F4EC" aria-label="Chapter 6, don't lose hope">
+  <!-- 7 don't lose hope -->
+  <section class="scene g-mint s-steps" data-id="steps" data-bg="#E3F4EC" aria-label="Chapter 7, don't lose hope">
     <div class="wrap two">
       <svg class="stairs rv" style="--d:0" viewBox="0 0 320 196" role="img" aria-label="A cat climbing seven steps, one for each year of med school, toward a flag that says Dr.">
         <g id="stairsG"></g>
@@ -592,8 +647,8 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 7 the longest night -->
-  <section class="scene g-sky s-night" data-id="night" data-bg="#121A33" data-tone="dark" aria-label="Chapter 7, the longest night">
+  <!-- 8 the longest night -->
+  <section class="scene g-sky s-night" data-id="night" data-bg="#121A33" data-tone="dark" aria-label="Chapter 8, the longest night">
     <div class="wrap two">
       <svg class="sky rv" style="--d:0" viewBox="0 0 400 270" role="img" aria-label="A night sky with a crescent moon and a sleeping cat on it. A line runs from talking to falling asleep, with chat bubbles all along it.">
         <defs><mask id="crescent"><rect width="400" height="270" fill="#fff"/><circle cx="342" cy="52" r="32" fill="#000"/></mask></defs>
@@ -620,7 +675,7 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 8 conclusion -->
+  <!-- 9 conclusion -->
   <section class="scene g-blush s-fin" data-id="finale" data-bg="#FBE4EC" aria-label="Conclusion">
     <div class="wrap two">
       <svg class="finale-art rv" style="--d:0" viewBox="0 0 420 200" role="img" aria-label="A heartbeat line that turns into a cat face, with the cat sitting beside it">
@@ -776,10 +831,23 @@ p{margin:0}
     if (d) parts.push(plural(d, 'day'));
     return parts.length === 3 ? parts[0] + ', ' + parts[1] + ' and ' + parts[2] : parts.join(' and ');
   }
+  /* her next birthday (29 May) and the weekday it falls on */
+  const bdayNext = document.getElementById('bdayNext');
+  function nextBday(now) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let b = new Date(today.getFullYear(), 4, 29);
+    if (b < today) b = new Date(today.getFullYear() + 1, 4, 29);
+    const n = Math.round((b - today) / 864e5);
+    const wd = b.toLocaleDateString('en-GB', { weekday: 'long' });
+    if (n === 0) return 'Your birthday is <b>today</b>. Happy birthday!';
+    const when = n === 1 ? '<b>tomorrow</b>' : 'in <b>' + n + ' days</b>';
+    return 'Your next birthday is ' + when + ', on a ' + wd + (wd === 'Tuesday' ? '. A Tuesday again!' : '. Not every year can be a Tuesday.');
+  }
   const tickAge = () => {
     const now = new Date();
     ageEls.forEach(el => { el.textContent = ageText(el.dataset.born, now); });
     document.querySelectorAll('.day-live').forEach(el => { el.textContent = chatDay(now); });
+    bdayNext.innerHTML = nextBday(now);
   };
   tickAge();
   setInterval(tickAge, 60000);
