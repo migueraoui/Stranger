@@ -281,6 +281,59 @@ p{margin:0}
 .tues .cap{margin-top:0}
 .s-tue .bday b{color:var(--rose-d)}
 
+/* things you love */
+.g-candy{background:radial-gradient(circle at 8% 12%,#FFE2EE 0 90px,transparent 91px),radial-gradient(circle at 92% 30%,#E5F4FF 0 110px,transparent 111px),radial-gradient(circle at 80% 95%,#FFF3C4 0 120px,transparent 121px),#FFF7FB}
+.loves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+@media(min-width:700px){.loves{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.love{position:relative;border:0;border-radius:20px;background:var(--c);color:var(--k);padding:8px 8px 10px;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:15px;line-height:1.2;box-shadow:0 12px 22px -18px rgba(42,26,34,.7);transition:transform .2s}
+.love svg{width:100%;height:84px}
+.love:active{transform:scale(.96)}
+.love:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.love[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--k)}
+.scene.on .love{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--d) * 90ms + 250ms)}
+.love.go svg{animation:hop .8s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes hop{30%{transform:translateY(-12px) rotate(-5deg)}60%{transform:translateY(0) rotate(3deg)}}
+.say{position:absolute;top:6px;right:8px;background:#fff;color:var(--ink);border-radius:12px;padding:3px 9px;font-size:13px;opacity:0;transform:scale(.4);pointer-events:none}
+.love.go .say{animation:say 1.6s ease-out}
+@keyframes say{15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+.lnote{background:#fff;border-radius:16px;padding:12px 14px;min-height:4.4em;box-shadow:0 10px 24px -20px rgba(42,26,34,.6)}
+.lnote p{font-size:16px}
+.loves .peeker{position:absolute;right:14px;top:-34px;width:52px;height:38px}
+.lpi,.fk,.pw,.ct,.chd,.lol,.cdy,.rh{transform-box:fill-box;transform-origin:center}
+.lpi{animation:bloom 3.2s ease-in-out infinite}
+@keyframes bloom{50%{transform:scale(.86) rotate(8deg)}}
+.rh{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) scale(1.06)}}
+.fk{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl{animation:snowfall 3.2s linear infinite}
+@keyframes snowfall{to{transform:translateY(100px)}}
+.pw{transform-box:view-box;transform-origin:60px 82px;animation:waddle .9s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.ct{transform-box:view-box;transform-origin:24px 40px;animation:swish 1.4s ease-in-out infinite alternate}
+@keyframes swish{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.chd{transform-box:view-box;transform-origin:92px 44px;animation:chew 1.1s ease-in-out infinite alternate}
+@keyframes chew{to{transform:rotate(5deg) translateY(1px)}}
+.lol{animation:spin 4s linear infinite}
+.cdy{animation:wig 1.6s ease-in-out infinite alternate}
+@keyframes wig{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+
+/* 3D chapters */
+.s-3d{padding:0;display:block;background:#2B2558}
+.s-garden{background:#86B6F5}
+.gl{position:absolute;inset:0;background:linear-gradient(#2B2558,#F4B6CF 62%,#F3F5FF 63%)}
+.s-garden .gl{background:linear-gradient(#86B6F5,#FFD3E2 58%,#6E9E3A 59%)}
+.gl canvas{display:block;width:100%;height:100%}
+.gl .ld{position:absolute;left:0;right:0;top:38%;text-align:center;font:700 26px/1 Caveat,cursive;color:#fff;animation:nudge 1.6s ease-in-out infinite}
+.gl.ready .ld,.no3d .gl .ld{display:none}
+.s-3d::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:120px;background:linear-gradient(rgba(20,12,40,.4),transparent);pointer-events:none}
+.over{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:110px max(var(--gut),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 34px) max(var(--gut),env(safe-area-inset-left,0px));background:linear-gradient(rgba(30,18,48,0),rgba(30,18,48,.55) 40%,rgba(30,18,48,.78));color:#fff;pointer-events:none}
+.s-garden .over{background:linear-gradient(rgba(44,26,34,0),rgba(44,26,34,.5) 40%,rgba(44,26,34,.76))}
+.over .copy{max-width:30em}
+.over .hand{color:#FFC2DC}
+.over .small{color:#F4EAF8}
+@media(min-width:860px){.over{padding-left:max(6vw,64px);padding-bottom:48px}}
+
 /* finale */
 .common{display:grid;gap:6px}
 .common ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -425,6 +478,54 @@ p{margin:0}
     <circle cx="127" cy="38" r="18" fill="#2A1A22"/>
     <ellipse class="eye" cx="134" cy="36" rx="2.6" ry="3.4" fill="#FBE4EC"/>
     <path d="M142 42 l3 2 l-3 2 z" fill="#F2A3BF"/>
+  </symbol>
+  <symbol id="lily2" viewBox="0 0 120 90">
+    <path d="M60 89 C60 76 58 66 60 52" stroke="#3F7D2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M60 76 C47 73 41 64 39 58 C50 59 57 66 60 76Z" fill="#5BA33B"/>
+    <g transform="translate(60 44)"><g class="lpi"><path d="M0 0 C10 -9 9 -29 0 -39 C-9 -29 -10 -9 0 0Z" fill="#F27BA6" stroke="#fff" stroke-width="1.6" transform="rotate(0)"/><path d="M0 0 C10 -9 9 -29 0 -39 C-9 -29 -10 -9 0 0Z" fill="#F27BA6" stroke="#fff" stroke-width="1.6" transform="rotate(60)"/><path d="M0 0 C10 -9 9 -29 0 -39 C-9 -29 -10 -9 0 0Z" fill="#F27BA6" stroke="#fff" stroke-width="1.6" transform="rotate(120)"/><path d="M0 0 C10 -9 9 -29 0 -39 C-9 -29 -10 -9 0 0Z" fill="#F27BA6" stroke="#fff" stroke-width="1.6" transform="rotate(180)"/><path d="M0 0 C10 -9 9 -29 0 -39 C-9 -29 -10 -9 0 0Z" fill="#F27BA6" stroke="#fff" stroke-width="1.6" transform="rotate(240)"/><path d="M0 0 C10 -9 9 -29 0 -39 C-9 -29 -10 -9 0 0Z" fill="#F27BA6" stroke="#fff" stroke-width="1.6" transform="rotate(300)"/><circle cx="0.0" cy="-9.0" r="1.4" fill="#A3164E"/><circle cx="0.0" cy="-14.0" r="1.4" fill="#A3164E"/><circle cx="7.8" cy="-4.5" r="1.4" fill="#A3164E"/><circle cx="12.1" cy="-7.0" r="1.4" fill="#A3164E"/><circle cx="7.8" cy="4.5" r="1.4" fill="#A3164E"/><circle cx="12.1" cy="7.0" r="1.4" fill="#A3164E"/><circle cx="0.0" cy="9.0" r="1.4" fill="#A3164E"/><circle cx="0.0" cy="14.0" r="1.4" fill="#A3164E"/><circle cx="-7.8" cy="4.5" r="1.4" fill="#A3164E"/><circle cx="-12.1" cy="7.0" r="1.4" fill="#A3164E"/><circle cx="-7.8" cy="-4.5" r="1.4" fill="#A3164E"/><circle cx="-12.1" cy="-7.0" r="1.4" fill="#A3164E"/><path d="M0 0 L8.5 -14.7" stroke="#E9F1C8" stroke-width="1.4"/><circle cx="8.5" cy="-14.7" r="2.2" fill="#C4561E"/><path d="M0 0 L16.6 3.5" stroke="#E9F1C8" stroke-width="1.4"/><circle cx="16.6" cy="3.5" r="2.2" fill="#C4561E"/><path d="M0 0 L1.8 16.9" stroke="#E9F1C8" stroke-width="1.4"/><circle cx="1.8" cy="16.9" r="2.2" fill="#C4561E"/><path d="M0 0 L-15.5 6.9" stroke="#E9F1C8" stroke-width="1.4"/><circle cx="-15.5" cy="6.9" r="2.2" fill="#C4561E"/><path d="M0 0 L-11.4 -12.6" stroke="#E9F1C8" stroke-width="1.4"/><circle cx="-11.4" cy="-12.6" r="2.2" fill="#C4561E"/><circle r="3" fill="#D4E79C"/></g></g>
+  </symbol>
+  <symbol id="roses" viewBox="0 0 120 90"><path d="M28 88 C28 74 26 62 28 48" stroke="#3F7D2C" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M28 70 C16 68 12 60 11 56 C20 56 26 62 28 70Z" fill="#5BA33B"/><g transform="translate(28 38)"><g class="rh" style="animation-delay:0s"><circle r="14" fill="#E8233A"/><path d="M-14 0 C-12 11 12 11 14 0" fill="none" stroke="#9E0F25" stroke-width="2" opacity=".55"/><path d="M-8 2 C-9 -8 3 -11 7 -5 C10 0 5 6 -1 5 C-5 4 -5 -1 -1 -2 C2 -3 3 0 1 1" fill="none" stroke="#9E0F25" stroke-width="2.2" stroke-linecap="round"/></g></g><path d="M60 88 C60 74 58 62 60 48" stroke="#3F7D2C" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M60 70 C48 68 44 60 43 56 C52 56 58 62 60 70Z" fill="#5BA33B"/><g transform="translate(60 38)"><g class="rh" style="animation-delay:-0.5s"><circle r="14" fill="#FFC93A"/><path d="M-14 0 C-12 11 12 11 14 0" fill="none" stroke="#C98A00" stroke-width="2" opacity=".55"/><path d="M-8 2 C-9 -8 3 -11 7 -5 C10 0 5 6 -1 5 C-5 4 -5 -1 -1 -2 C2 -3 3 0 1 1" fill="none" stroke="#C98A00" stroke-width="2.2" stroke-linecap="round"/></g></g><path d="M92 88 C92 74 90 62 92 48" stroke="#3F7D2C" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M92 70 C80 68 76 60 75 56 C84 56 90 62 92 70Z" fill="#5BA33B"/><g transform="translate(92 38)"><g class="rh" style="animation-delay:-1s"><circle r="14" fill="#B04FD8"/><path d="M-14 0 C-12 11 12 11 14 0" fill="none" stroke="#6E2590" stroke-width="2" opacity=".55"/><path d="M-8 2 C-9 -8 3 -11 7 -5 C10 0 5 6 -1 5 C-5 4 -5 -1 -1 -2 C2 -3 3 0 1 1" fill="none" stroke="#6E2590" stroke-width="2.2" stroke-linecap="round"/></g></g></symbol>
+  <symbol id="flake" viewBox="0 0 120 90">
+    <circle class="fl" cx="14" cy="-6" r="2.6" fill="#fff" style="animation-delay:0s"/><circle class="fl" cx="30" cy="-6" r="2" fill="#fff" style="animation-delay:-1.2s"/><circle class="fl" cx="92" cy="-6" r="2.8" fill="#fff" style="animation-delay:-0.6s"/><circle class="fl" cx="106" cy="-6" r="2" fill="#fff" style="animation-delay:-2s"/><circle class="fl" cx="22" cy="-6" r="1.6" fill="#fff" style="animation-delay:-2.6s"/><circle class="fl" cx="100" cy="-6" r="1.6" fill="#fff" style="animation-delay:-1.8s"/>
+    <g transform="translate(60 45)"><g class="fk"><g stroke="#7A5CF0" stroke-width="8" stroke-linecap="round" fill="none"><g transform="rotate(0)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(60)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(120)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(180)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(240)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(300)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g></g><g stroke="#fff" stroke-width="4.4" stroke-linecap="round" fill="none"><g transform="rotate(0)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(60)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(120)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(180)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(240)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g><g transform="rotate(300)"><path d="M0 0V-30M0 -14l-8 -8M0 -14l8 -8M0 -23l-6 -6M0 -23l6 -6"/></g></g></g></g>
+  </symbol>
+  <symbol id="peng" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="84" rx="30" ry="4" fill="#fff" opacity=".55"/>
+    <g class="pw">
+      <ellipse cx="43" cy="56" rx="6" ry="15" fill="#1E2433" transform="rotate(20 43 56)"/>
+      <ellipse cx="77" cy="56" rx="6" ry="15" fill="#1E2433" transform="rotate(-20 77 56)"/>
+      <ellipse cx="60" cy="52" rx="19" ry="29" fill="#1E2433"/>
+      <ellipse cx="60" cy="59" rx="13" ry="20" fill="#fff"/>
+      <circle cx="54" cy="35" r="3.6" fill="#fff"/><circle cx="66" cy="35" r="3.6" fill="#fff"/>
+      <circle cx="54.6" cy="35.6" r="1.9" fill="#111"/><circle cx="66.6" cy="35.6" r="1.9" fill="#111"/>
+      <circle cx="49" cy="43" r="3" fill="#FFB0C8" opacity=".85"/><circle cx="71" cy="43" r="3" fill="#FFB0C8" opacity=".85"/>
+      <path d="M55 41 H65 L60 47Z" fill="#FF9A2E"/>
+      <ellipse cx="52" cy="81" rx="6.5" ry="3" fill="#FF9A2E"/><ellipse cx="68" cy="81" rx="6.5" ry="3" fill="#FF9A2E"/>
+    </g>
+  </symbol>
+  <symbol id="cow" viewBox="0 0 120 90">
+    <g class="ct"><path d="M24 40 C15 45 15 57 18 66" stroke="#2A1A22" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="68" r="4" fill="#2A1A22"/></g>
+    <g fill="#fff" stroke="#2A1A22" stroke-width="2"><rect x="32" y="54" width="9" height="28" rx="3"/><rect x="44" y="54" width="9" height="28" rx="3"/><rect x="70" y="54" width="9" height="28" rx="3"/><rect x="82" y="54" width="9" height="28" rx="3"/></g>
+    <g fill="#2A1A22"><rect x="32" y="77" width="9" height="6" rx="2"/><rect x="44" y="77" width="9" height="6" rx="2"/><rect x="70" y="77" width="9" height="6" rx="2"/><rect x="82" y="77" width="9" height="6" rx="2"/></g>
+    <rect x="24" y="28" width="70" height="34" rx="16" fill="#fff" stroke="#2A1A22" stroke-width="2.4"/>
+    <path d="M38 30 C47 28 52 37 46 43 C40 48 33 42 35 36Z" fill="#2A1A22"/><ellipse cx="70" cy="48" rx="10" ry="6.5" fill="#2A1A22"/><ellipse cx="84" cy="34" rx="5" ry="3.5" fill="#2A1A22"/>
+    <ellipse cx="60" cy="63" rx="7" ry="3.6" fill="#F7A8C0"/>
+    <g class="chd">
+      <path d="M90 22 L87 13 L95 19Z M106 22 L109 13 L101 19Z" fill="#EFE3C4" stroke="#2A1A22" stroke-width="1.5" stroke-linejoin="round"/>
+      <ellipse cx="85" cy="27" rx="7" ry="4" fill="#fff" stroke="#2A1A22" stroke-width="2" transform="rotate(-20 85 27)"/>
+      <ellipse cx="111" cy="27" rx="7" ry="4" fill="#fff" stroke="#2A1A22" stroke-width="2" transform="rotate(20 111 27)"/>
+      <ellipse cx="98" cy="34" rx="14" ry="13" fill="#fff" stroke="#2A1A22" stroke-width="2.4"/>
+      <path d="M86 28 C90 24 96 26 95 31 C94 35 88 35 86 32Z" fill="#2A1A22"/>
+      <circle cx="92" cy="33" r="2.2" fill="#fff"/><circle cx="92" cy="33" r="1.3" fill="#111"/><circle cx="104" cy="33" r="2.2" fill="#111"/>
+      <ellipse cx="98" cy="45" rx="11" ry="7.5" fill="#F7A8C0" stroke="#2A1A22" stroke-width="2"/>
+      <ellipse cx="94" cy="45" rx="1.8" ry="2.4" fill="#2A1A22"/><ellipse cx="102" cy="45" rx="1.8" ry="2.4" fill="#2A1A22"/>
+    </g>
+  </symbol>
+  <symbol id="candy" viewBox="0 0 120 90">
+    <path d="M88 48 V86" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+    <g class="lol"><circle cx="88" cy="34" r="17" fill="#7A5CF0"/><path d="M88 34 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 0 1 -24 0 a15 15 0 0 1 30 0" fill="none" stroke="#FFD6E5" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g class="cdy"><path d="M26 52 L10 41 L12 63Z" fill="#FF8DB8"/><path d="M58 52 L74 41 L72 63Z" fill="#FF8DB8"/><ellipse cx="42" cy="52" rx="18" ry="13" fill="#FF4F8B"/><path d="M32 41 L39 63 M43 39 L50 62" stroke="#fff" stroke-width="3.2" opacity=".85" stroke-linecap="round"/></g>
+    <circle cx="20" cy="80" r="6" fill="#3EC6FF"/><circle cx="34" cy="83" r="5" fill="#58E0B5"/><circle cx="58" cy="81" r="5.5" fill="#FF7B22"/>
   </symbol>
   <symbol id="peek" viewBox="0 0 100 72">
     <path d="M24 32 L28 4 L48 20 Z M76 32 L72 4 L52 20 Z" fill="#2A1A22"/>
@@ -596,8 +697,29 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 6 vitals -->
-  <section class="scene g-night s-vit" data-id="vitals" data-bg="#1E1419" data-tone="dark" aria-label="Chapter 6, doctor's orders">
+  <!-- 6 things you love -->
+  <section class="scene g-candy s-loves" data-id="loves" data-bg="#FFF7FB" aria-label="Chapter 6, things you love">
+    <div class="wrap two">
+      <div class="loves">
+          <svg class="peeker cat" viewBox="0 0 100 72" aria-hidden="true"><use href="#peek"/></svg>
+          <button class="love" type="button" data-k="0" aria-pressed="false" style="--c:#FFC6DC;--k:#9E1F52;--d:0"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#lily2"/></svg><span>Lilies</span><span class="say" aria-hidden="true">Wait for it…</span></button>
+          <button class="love" type="button" data-k="1" aria-pressed="false" style="--c:#FFE3CC;--k:#9A3A12;--d:1"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#roses"/></svg><span>Roses</span><span class="say" aria-hidden="true">Ta-da!</span></button>
+          <button class="love" type="button" data-k="2" aria-pressed="false" style="--c:#D9D2FF;--k:#3F2C9E;--d:2"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#flake"/></svg><span>Snow</span><span class="say" aria-hidden="true">Brrr!</span></button>
+          <button class="love" type="button" data-k="3" aria-pressed="false" style="--c:#8ED3FF;--k:#123A5C;--d:3"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#peng"/></svg><span>Penguins</span><span class="say" aria-hidden="true">Wheee!</span></button>
+          <button class="love" type="button" data-k="4" aria-pressed="false" style="--c:#C5EBA2;--k:#2E5E1E;--d:4"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#cow"/></svg><span>Cows</span><span class="say" aria-hidden="true">Moo!</span></button>
+          <button class="love" type="button" data-k="5" aria-pressed="false" style="--c:#FFE15A;--k:#7A4300;--d:5"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#candy"/></svg><span>Candy</span><span class="say" aria-hidden="true">Yum!</span></button>
+      </div>
+      <div class="copy">
+        <p class="hand rv" style="--d:1">in every colour</p>
+        <h2 class="rv" style="--d:2">Things you love</h2>
+        <p class="rv" style="--d:3">Pink comes first, but every colour is welcome here.</p>
+        <div class="lnote rv" style="--d:4"><p id="loveNote" aria-live="polite">Tap a card. Each one does something.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 vitals -->
+  <section class="scene g-night s-vit" data-id="vitals" data-bg="#1E1419" data-tone="dark" aria-label="Chapter 7, doctor's orders">
     <div class="wrap two">
       <div class="monitor rv" style="--d:0" id="monitor">
         <div class="toast" id="toast"><div class="av">✉</div><div><b>New message</b>Take it easy</div></div>
@@ -619,8 +741,8 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 7 don't lose hope -->
-  <section class="scene g-mint s-steps" data-id="steps" data-bg="#E3F4EC" aria-label="Chapter 7, don't lose hope">
+  <!-- 8 don't lose hope -->
+  <section class="scene g-mint s-steps" data-id="steps" data-bg="#E3F4EC" aria-label="Chapter 8, don't lose hope">
     <div class="wrap two">
       <svg class="stairs rv" style="--d:0" viewBox="0 0 320 196" role="img" aria-label="A cat climbing seven steps, one for each year of med school, toward a flag that says Dr.">
         <g id="stairsG"></g>
@@ -647,8 +769,8 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 8 the longest night -->
-  <section class="scene g-sky s-night" data-id="night" data-bg="#121A33" data-tone="dark" aria-label="Chapter 8, the longest night">
+  <!-- 9 the longest night -->
+  <section class="scene g-sky s-night" data-id="night" data-bg="#121A33" data-tone="dark" aria-label="Chapter 9, the longest night">
     <div class="wrap two">
       <svg class="sky rv" style="--d:0" viewBox="0 0 400 270" role="img" aria-label="A night sky with a crescent moon and a sleeping cat on it. A line runs from talking to falling asleep, with chat bubbles all along it.">
         <defs><mask id="crescent"><rect width="400" height="270" fill="#fff"/><circle cx="342" cy="52" r="32" fill="#000"/></mask></defs>
@@ -675,7 +797,33 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 9 conclusion -->
+  <!-- 10 lilies in the snow -->
+  <section class="scene s-3d s-lily" data-id="lilies" data-bg="#2B2558" data-tone="dark" aria-label="Chapter 10, lilies in the snow">
+    <div class="gl" id="gl-lilies" role="img" aria-label="A 3D scene at dusk: pink and white lilies grow out of the snow and open while snow falls. A penguin waddles over to watch."><p class="ld">growing lilies…</p></div>
+    <div class="over">
+      <div class="copy">
+        <p class="hand rv" style="--d:6">your favourite flower</p>
+        <h2 class="rv" style="--d:7">Lilies in the snow</h2>
+        <p class="rv" style="--d:8">Two things you love in one place: snow falling, and lilies opening anyway.</p>
+        <p class="small rv" style="--d:9">A penguin came over to check. It approves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 a garden in every colour -->
+  <section class="scene s-3d s-garden" data-id="garden" data-bg="#86B6F5" data-tone="dark" aria-label="Chapter 11, a garden in every colour">
+    <div class="gl" id="gl-garden" role="img" aria-label="A 3D garden at golden hour: rows of roses, lilies, tulips and daisies in every colour of the rainbow, petals floating in the air, a cow eating grass and a black cat sitting on the path."><p class="ld">planting flowers…</p></div>
+    <div class="over">
+      <div class="copy">
+        <p class="hand rv" style="--d:4">every colour</p>
+        <h2 class="rv" style="--d:5">A garden in every colour</h2>
+        <p class="rv" style="--d:6">Pink is your colour, but you like all of them. So here are all of them: roses, lilies, tulips and daisies.</p>
+        <p class="small rv" style="--d:7">The cow came for the grass. The cat came for the view.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 conclusion -->
   <section class="scene g-blush s-fin" data-id="finale" data-bg="#FBE4EC" aria-label="Conclusion">
     <div class="wrap two">
       <svg class="finale-art rv" style="--d:0" viewBox="0 0 420 200" role="img" aria-label="A heartbeat line that turns into a cat face, with the cat sitting beside it">
@@ -952,7 +1100,7 @@ p{margin:0}
     const syms = ['Hi', 'Md', 'Ca', 'Bk', 'Fm', 'Ta', '1'];
     for (let n = 0; n < 36; n++) {
       const i = document.createElement('i');
-      if (n % 3 === 0) { i.className = 'c'; i.innerHTML = '<svg viewBox="0 0 60 56"><use href="#face"/></svg>'; }
+      if (n % 3 === 0) { i.className = 'c'; i.innerHTML = n % 9 === 0 ? '<svg viewBox="0 0 60 56"><use href="#face"/></svg>' : '<svg viewBox="0 0 120 90"><use href="#' + (n % 9 === 3 ? 'candy' : 'flake') + '"/></svg>'; }
       else { i.textContent = syms[n % syms.length]; if (n % 3 === 1) i.className = 'f'; }
       i.style.left = (Math.random() * 100) + 'vw';
       i.style.setProperty('--x', (Math.random() * 120 - 60) + 'px');
@@ -965,11 +1113,11 @@ p{margin:0}
   }
   function parade() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    [0, 700, 1300].forEach((d, n) => setTimeout(() => {
+    [['walk', 96, 60, 0], ['peng', 70, 53, 650], ['walk', 76, 48, 1200], ['cow', 100, 75, 1850], ['walk', 60, 38, 2500]].forEach(([sym, wd, ht, d]) => setTimeout(() => {
       const w = document.createElement('div');
       w.className = 'walker parade';
-      w.style.width = [96, 76, 60][n] + 'px'; w.style.height = [60, 48, 38][n] + 'px';
-      w.innerHTML = '<svg viewBox="0 0 160 100"><use href="#walk"/></svg>';
+      w.style.width = wd + 'px'; w.style.height = ht + 'px';
+      w.innerHTML = '<svg viewBox="' + (sym === 'walk' ? '0 0 160 100' : '0 0 120 90') + '"><use href="#' + sym + '"/></svg>';
       w.addEventListener('animationend', e => { if (e.target === w) w.remove(); });
       confetti.appendChild(w);
     }, d));
@@ -991,7 +1139,49 @@ p{margin:0}
   }
   again.addEventListener('click', () => go(0));
 
-  const enter = { chat: playChat, vitals: playVitals, steps: playSteps, finale: resetFinale };
+  /* things you love */
+  const loveNote = document.getElementById('loveNote');
+  const loveFacts = [
+    'Your favourite flower. Keep going, they are coming soon, in 3D.',
+    'Roses come in almost every colour. There is no natural blue one. Not yet.',
+    'No two snowflakes are exactly the same. Same with random chats.',
+    'Penguins slide on their bellies because it is faster than walking. Smart.',
+    'Cows have best friends, and they get stressed when they are apart.',
+    'Candy: the official fuel of long study nights. Doctor\'s orders (not really).'
+  ];
+  const loveBtns = [...document.querySelectorAll('.love')];
+  loveBtns.forEach(b => b.addEventListener('click', () => {
+    b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+    loveBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    loveNote.textContent = loveFacts[+b.dataset.k];
+  }));
+
+  /* 3D chapters, loaded only when they are close */
+  let G3 = null, g3p = null;
+  const glEl = k => document.getElementById('gl-' + k);
+  function load3d() {
+    return g3p || (g3p = import('./assets/garden3d.js').then(m => (G3 = m), e => {
+      console.warn('3D unavailable', e);
+      document.querySelectorAll('.s-3d').forEach(s => s.classList.add('no3d'));
+      return null;
+    }));
+  }
+  function show3d(kind) {
+    load3d().then(m => {
+      if (!m || S[cur].dataset.id !== kind) return;
+      m.play(kind, glEl(kind));
+      glEl(kind).classList.add('ready');
+    });
+  }
+  const warm3d = kind => load3d().then(m => { if (m) setTimeout(() => { m.prepare(kind, glEl(kind)); glEl(kind).classList.add('ready'); }, 400); });
+
+  const enter = {
+    chat: playChat, vitals: playVitals, finale: resetFinale,
+    steps: () => { playSteps(); warm3d('lilies'); },
+    night: () => warm3d('lilies'),
+    lilies: () => { show3d('lilies'); warm3d('garden'); },
+    garden: () => show3d('garden')
+  };
   const hints = touchy
     ? ['Tap anywhere to begin', 'Tap right for next, left to go back']
     : ['Click anywhere, or use the arrow keys', 'Click the right side for next, left to go back'];
@@ -1001,6 +1191,7 @@ p{margin:0}
     if (n < 0 || n >= S.length || n === cur && S[n].classList.contains('on') && n !== 0) return;
     timers.forEach(clearTimeout); timers = [];
     cancelAnimationFrame(raf);
+    if (G3) G3.pauseAll();
     S.forEach((s, k) => {
       s.classList.remove('on');
       s.classList.toggle('past', k < n);
